@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зелёный Угол — Макет Витрины Овощной Лавки</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-deep: #1a472a;
+            --green-main: #2d6a4f;
+            --green-light: #52b788;
+            --green-pale: #d8f3dc;
+            --wood-dark: #5c4033;
+            --wood-main: #8b6f47;
+            --wood-light: #d4a373;
+            --kraft: #f5f0e6;
+            --kraft-dark: #e6dcc3;
+            --cream: #fefae0;
+            --orange-accent: #e76f51;
+            --tomato: #e63946;
+            --text-dark: #1b1b1b;
+            --text-medium: #4a4a4a;
+            --text-light: #7a7a7a;
+            --white: #ffffff;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-medium: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--kraft);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ========== НАВЕС / ФАСАД ========== */
+        .facade {
+            position: relative;
+            background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-main) 100%);
+            padding: 60px 20px 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .facade::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+
+        .canopy {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--wood-dark),
+                var(--wood-dark) 20px,
+                var(--wood-main) 20px,
+                var(--wood-main) 40px
+            );
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+        }
+
+        .canopy-edge {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: var(--wood-light);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .logo-block {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .logo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            color: var(--green-pale);
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .facade-badge {
+            display: inline-block;
+            margin-top: 24px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 28px;
+            border-radius: 30px;
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ========== НАВИГАЦИЯ ========== */
+        .nav-bar {
+            background: var(--white);
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-deep);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-main);
+            transition: width 0.2s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--green-main);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--green-deep);
+        }
+
+        /* ========== КОНТЕЙНЕР ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--green-deep);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+
+        /* ========== ЗОНЫ МАГАЗИНА ========== */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .zone-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--kraft-dark);
+        }
+
+        .zone-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .zone-header {
+            padding: 20px 20px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zone-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .zone-icon.vegetables { background: var(--green-pale); }
+        .zone-icon.fruits { background: #ffe4e1; }
+        .zone-icon.greens { background: #e0f7e0; }
+        .zone-icon.seasonal { background: #fff3cd; }
+
+        .zone-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .zone-desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        .zone-body {
+            padding: 0 20px 20px;
+        }
+
+        .shelf-preview {
+            background: linear-gradient(to bottom, var(--kraft), var(--cream));
+            border-radius: 12px;
+            padding: 16px;
+            border: 2px dashed var(--kraft-dark);
+        }
+
+        .shelf-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--kraft-dark);
+        }
+
+        .shelf-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .product-slot {
+            flex: 1;
+            text-align: center;
+        }
+
+        .product-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 4px;
+            transition: transform 0.2s;
+        }
+
+        .zone-card:hover .product-emoji {
+            transform: scale(1.15);
+        }
+
+        .product-name {
+            font-size: 0.72rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 0.7rem;
+            color: var(--green-main);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* ========== СТЕЛЛАЖИ (ВИД СВЕРХУ) ========== */
+        .floor-plan-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 48px;
+            border: 1px solid var(--kraft-dark);
+        }
+
+        .floor-plan {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            aspect-ratio: 4/3;
+            background: #f0ebe3;
+            border-radius: 12px;
+            border: 3px solid var(--wood-dark);
+            overflow: hidden;
+        }
+
+        .floor-label {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--wood-dark);
+            color: var(--white);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .rack {
+            position: absolute;
+            background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-main) 100%);
+            border: 2px solid var(--wood-dark);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--wood-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .rack:hover {
+            transform: scale(1.02);
+            z-index: 5;
+        }
+
+        .rack-vegetables {
+            top: 15%;
+            left: 8%;
+            width: 35%;
+            height: 22%;
+            background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-color: var(--green-main);
+            color: var(--green-deep);
+        }
+
+        .rack-fruits {
+            top: 15%;
+            right: 8%;
+            width: 35%;
+            height: 22%;
+            background: linear-gradient(180deg, #ffccbc 0%, #ffab91 100%);
+            border-color: var(--orange-accent);
+            color: #bf360c;
+        }
+
+        .rack-greens {
+            bottom: 20%;
+            left: 8%;
+            width: 22%;
+            height: 35%;
+            background: linear-gradient(180deg, #dcedc8 0%, #c5e1a5 100%);
+            border-color: #7cb342;
+            color: #33691e;
+        }
+
+        .rack-seasonal {
+            bottom: 20%;
+            right: 8%;
+            width: 22%;
+            height: 35%;
+            background: linear-gradient(180deg, #fff9c4 0%, #fff59d 100%);
+            border-color: #fbc02d;
+            color: #f57f17;
+        }
+
+        .rack-center {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20%;
+            height: 18%;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--kraft-dark) 100%);
+            border-color: var(--wood-dark);
+            color: var(--wood-dark);
+            border-radius: 50%;
+        }
+
+        .rack-center:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .entrance {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 8%;
+            background: linear-gradient(to top, rgba(0,0,0,0.15), transparent);
+            border-top: 3px dashed var(--wood-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .floor-legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .floor-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .floor-legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+
+        /* ========== ЦЕННИКИ ========== */
+        .price-tags-section {
+            margin-bottom: 48px;
+        }
+
+        .price-tags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .price-tag {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--kraft-dark);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-tag:hover {
+            transform: translateY(-3px);
+        }
+
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--green-main);
+        }
+
+        .price-tag.fruit::before { background: var(--orange-accent); }
+        .price-tag.greens::before { background: #7cb342; }
+        .price-tag.seasonal::before { background: #fbc02d; }
+
+        .price-tag-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .price-tag-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .price-tag-unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .price-tag-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--green-deep);
+        }
+
+        .price-tag-value .currency {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .price-tag-old {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-top: 4px;
+        }
+
+        .price-tag-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-new {
+            background: var(--green-pale);
+            color: var(--green-deep);
+        }
+
+        .badge-sale {
+            background: #ffebee;
+            color: var(--tomato);
+        }
+
+        .badge-local {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* ========== АТМОСФЕРА / ФОТО-ЗОНА ========== */
+        .atmosphere-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 48px;
+            border: 1px solid var(--kraft-dark);
+        }
+
+        .atmosphere-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .atmosphere-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--kraft) 0%, var(--cream) 100%);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px dashed var(--kraft-dark);
+            transition: all 0.3s;
+        }
+
+        .atmosphere-item:hover {
+            border-style: solid;
+            border-color: var(--green-light);
+            background: linear-gradient(135deg, var(--green-pale) 0%, var(--cream) 100%);
+        }
+
+        .atmosphere-emoji {
+            font-size: 3rem;
+        }
+
+        .atmosphere-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-medium);
+        }
+
+        /* ========== ФУТЕР ========== */
+        .footer {
+            background: var(--green-deep);
+            color: var(--white);
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            color: var(--green-pale);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--green-pale);
+        }
+
+        .footer-bottom {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ========== ПЛАНШЕТ "ОТКРЫТИЕ СКОРО" ========== */
+        .opening-banner {
+            background: linear-gradient(90deg, var(--green-main), var(--green-light));
+            color: var(--white);
+            padding: 16px 24px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* ========== АДАПТИВ ========== */
+        @media (max-width: 768px) {
+            .logo-title { font-size: 2rem; }
+            .nav-links { display: none; }
+            .zones-grid { grid-template-columns: 1fr; }
+            .atmosphere-grid { grid-template-columns: repeat(2, 1fr); }
+            .floor-plan { aspect-ratio: 3/4; }
+            .price-tags-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .atmosphere-grid { grid-template-columns: 1fr; }
+            .price-tags-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Баннер открытия -->
+    <div class="opening-banner">
+        🌿 ОТКРЫТИЕ СКОРО — СВЕЖИЕ ПРОДУКТЫ С ФЕРМЫ НА ВАШ СТОЛ
+    </div>
+
+    <!-- Фасад / Навес -->
+    <header class="facade">
+        <div class="logo-block">
+            <div class="logo-icon">🥬</div>
+            <h1 class="logo-title">Зелёный Угол</h1>
+            <p class="logo-subtitle">Овощная лавка</p>
+            <div class="facade-badge">Фермерские продукты • Сезонный ассортимент • Честные цены</div>
+        </div>
+        <div class="canopy-edge"></div>
+        <div class="canopy"></div>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <div class="nav-logo">🥬 Зелёный Угол</div>
+            <ul class="nav-links">
+                <li><a href="#zones">Зоны магазина</a></li>
+                <li><a href="#floor">Планировка</a></li>
+                <li><a href="#prices">Ценники</a></li>
+                <li><a href="#atmosphere">Атмосфера</a></li>
+            </ul>
+            <button class="nav-cta">Найти на карте →</button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Зоны магазина -->
+        <section id="zones">
+            <h2 class="section-title"><span>🛒</span> Зоны магазина</h2>
+            <p class="section-subtitle">Четыре ключевых отдела с чётким зонированием и удобной навигацией для покупателей</p>
+
+            <div class="zones-grid">
+                <!-- Овощи -->
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <div class="zone-icon vegetables">🥕</div>
+                        <div>
+                            <div class="zone-name">Овощной ряд</div>
+                            <div class="zone-desc">Корнеплоды, тыквы, капуста, перцы</div>
+                        </div>
+                    </div>
+                    <div class="zone-body">
+                        <div class="shelf-preview">
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥔</span>
+                                    <div class="product-name">Картофель</div>
+                                    <div class="product-price">45 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥕</span>
+                                    <div class="product-name">Морковь</div>
+                                    <div class="product-price">38 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🧅</span>
+                                    <div class="product-name">Лук репч.</div>
+                                    <div class="product-price">52 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍠</span>
+                                    <div class="product-name">Свёкла</div>
+                                    <div class="product-price">35 ₽/кг</div>
+                                </div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🫑</span>
+                                    <div class="product-name">Перец</div>
+                                    <div class="product-price">120 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍆</span>
+                                    <div class="product-name">Баклажан</div>
+                                    <div class="product-price">95 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥒</span>
+                                    <div class="product-name">Огурцы</div>
+                                    <div class="product-price">80 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍅</span>
+                                    <div class="product-name">Помидоры</div>
+                                    <div class="product-price">110 ₽/кг</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фрукты -->
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <div class="zone-icon fruits">🍎</div>
+                        <div>
+                            <div class="zone-name">Фруктовая аллея</div>
+                            <div class="zone-desc">Яблоки, груши, цитрусы, ягоды</div>
+                        </div>
+                    </div>
+                    <div class="zone-body">
+                        <div class="shelf-preview">
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍎</span>
+                                    <div class="product-name">Яблоки</div>
+                                    <div class="product-price">85 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍐</span>
+                                    <div class="product-name">Груши</div>
+                                    <div class="product-price">110 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍌</span>
+                                    <div class="product-name">Бананы</div>
+                                    <div class="product-price">95 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍊</span>
+                                    <div class="product-name">Апельсины</div>
+                                    <div class="product-price">130 ₽/кг</div>
+                                </div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍇</span>
+                                    <div class="product-name">Виноград</div>
+                                    <div class="product-price">160 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍑</span>
+                                    <div class="product-name">Персики</div>
+                                    <div class="product-price">140 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍋</span>
+                                    <div class="product-name">Лимоны</div>
+                                    <div class="product-price">180 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🫐</span>
+                                    <div class="product-name">Черника</div>
+                                    <div class="product-price">250 ₽/кг</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Зелень -->
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <div class="zone-icon greens">🌿</div>
+                        <div>
+                            <div class="zone-name">Зеленый уголок</div>
+                            <div class="zone-desc">Укроп, петрушка, салаты, шпинат</div>
+                        </div>
+                    </div>
+                    <div class="zone-body">
+                        <div class="shelf-preview">
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🌿</span>
+                                    <div class="product-name">Укроп</div>
+                                    <div class="product-price">25 ₽/пуч</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🌱</span>
+                                    <div class="product-name">Петрушка</div>
+                                    <div class="product-price">25 ₽/пуч</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥬</span>
+                                    <div class="product-name">Салат</div>
+                                    <div class="product-price">60 ₽/шт</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍃</span>
+                                    <div class="product-name">Шпинат</div>
+                                    <div class="product-price">90 ₽/кг</div>
+                                </div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🧄</span>
+                                    <div class="product-name">Чеснок</div>
+                                    <div class="product-price">150 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🫚</span>
+                                    <div class="product-name">Имбирь</div>
+                                    <div class="product-price">280 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🌶️</span>
+                                    <div class="product-name">Чили</div>
+                                    <div class="product-price">200 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥗</span>
+                                    <div class="product-name">Микс</div>
+                                    <div class="product-price">75 ₽/пак</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сезонные -->
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <div class="zone-icon seasonal">🎃</div>
+                        <div>
+                            <div class="zone-name">Сезонная ярмарка</div>
+                            <div class="zone-desc">Грибы, кукуруза, тыквы, арбузы</div>
+                        </div>
+                    </div>
+                    <div class="zone-body">
+                        <div class="shelf-preview">
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🎃</span>
+                                    <div class="product-name">Тыква</div>
+                                    <div class="product-price">35 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🌽</span>
+                                    <div class="product-name">Кукуруза</div>
+                                    <div class="product-price">40 ₽/шт</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍉</span>
+                                    <div class="product-name">Арбуз</div>
+                                    <div class="product-price">12 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍈</span>
+                                    <div class="product-name">Дыня</div>
+                                    <div class="product-price">45 ₽/кг</div>
+                                </div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="product-slot">
+                                    <span class="product-emoji">🍄</span>
+                                    <div class="product-name">Грибы</div>
+                                    <div class="product-price">350 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🫛</span>
+                                    <div class="product-name">Бобы</div>
+                                    <div class="product-price">70 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🥜</span>
+                                    <div class="product-name">Арахис</div>
+                                    <div class="product-price">180 ₽/кг</div>
+                                </div>
+                                <div class="product-slot">
+                                    <span class="product-emoji">🌻</span>
+                                    <div class="product-name">Семечки</div>
+                                    <div class="product-price">120 ₽/кг</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Планировка (вид сверху) -->
+        <section id="floor">
+            <h2 class="section-title"><span>📐</span> Планировка торгового зала</h2>
+            <p class="section-subtitle">Схема расстановки стеллажей и зонирования для оптимального потока покупателей</p>
+
+            <div class="floor-plan-section">
+                <div class="floor-plan">
+                    <div class="floor-label">Торговый зал ~50 м²</div>
+
+                    <div class="rack rack-vegetables">
+                        <span>🥕 Овощной ряд<br><small>12 п.м.</small></span>
+                    </div>
+
+                    <div class="rack rack-fruits">
+                        <span>🍎 Фруктовая аллея<br><small>12 п.м.</small></span>
+                    </div>
+
+                    <div class="rack rack-greens">
+                        <span>🌿 Зелень<br><small>8 п.м.</small></span>
+                    </div>
+
+                    <div class="rack rack-seasonal">
+                        <span>🎃 Сезон<br><small>8 п.м.</small></span>
+                    </div>
+
+                    <div class="rack rack-center">
+                        <span>🧺<br><small>Корзины</small></span>
+                    </div>
+
+                    <div class="entrance">ВХОД / ВЫХОД</div>
+                </div>
+
+                <div class="floor-legend">
+                    <div class="floor-legend-item">
+                        <div class="floor-legend-color" style="background: #c8e6c9; border-color: var(--green-main);"></div>
+                        <span>Овощной ряд</span>
+                    </div>
+                    <div class="floor-legend-item">
+                        <div class="floor-legend-color" style="background: #ffccbc; border-color: var(--orange-accent);"></div>
+                        <span>Фруктовая аллея</span>
+                    </div>
+                    <div class="floor-legend-item">
+                        <div class="floor-legend-color" style="background: #dcedc8; border-color: #7cb342;"></div>
+                        <span>Зеленый уголок</span>
+                    </div>
+                    <div class="floor-legend-item">
+                        <div class="floor-legend-color" style="background: #fff9c4; border-color: #fbc02d;"></div>
+                        <span>Сезонная ярмарка</span>
+                    </div>
+                    <div class="floor-legend-item">
+                        <div class="floor-legend-color" style="background: var(--cream); border-color: var(--wood-dark); border-radius: 50%;"></div>
+                        <span>Зона корзин</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ценники -->
+        <section id="prices">
+            <h2 class="section-title"><span>🏷️</span> Ценники ассортимента</h2>
+            <p class="section-subtitle">Примеры ценников с акцентами на свежесть, сезонность и локальное производство</p>
+
+            <div class="price-tags-grid">
+                <div class="price-tag">
+                    <div class="price-tag-emoji">🥔</div>
+                    <div class="price-tag-name">Картофель молодой</div>
+                    <div class="price-tag-unit">Россия, Воронеж</div>
+                    <div class="price-tag-value">45 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-badge badge-local">Локальное</div>
+                </div>
+
+                <div class="price-tag">
+                    <div class="price-tag-emoji">🍅</div>
+                    <div class="price-tag-name">Помидоры на ветке</div>
+                    <div class="price-tag-unit">Тепличные</div>
+                    <div class="price-tag-value">110 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-badge badge-new">Новинка</div>
+                </div>
+
+                <div class="price-tag fruit">
+                    <div class="price-tag-emoji">🍎</div>
+                    <div class="price-tag-name">Яблоки Гала</div>
+                    <div class="price-tag-unit">Краснодар</div>
+                    <div class="price-tag-value">85 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-old">105 ₽/кг</div>
+                    <div class="price-tag-badge badge-sale">Скидка</div>
+                </div>
+
+                <div class="price-tag fruit">
+                    <div class="price-tag-emoji">🍌</div>
+                    <div class="price-tag-name">Бананы Эквадор</div>
+                    <div class="price-tag-unit">Премиум</div>
+                    <div class="price-tag-value">95 <span class="currency">₽/кг</span></div>
+                </div>
+
+                <div class="price-tag greens">
+                    <div class="price-tag-emoji">🌿</div>
+                    <div class="price-tag-name">Укроп свежий</div>
+                    <div class="price-tag-unit">Фермерский</div>
+                    <div class="price-tag-value">25 <span class="currency">₽/пуч</span></div>
+                    <div class="price-tag-badge badge-local">Локальное</div>
+                </div>
+
+                <div class="price-tag greens">
+                    <div class="price-tag-emoji">🥬</div>
+                    <div class="price-tag-name">Романо салат</div>
+                    <div class="price-tag-unit">Белгород</div>
+                    <div class="price-tag-value">60 <span class="currency">₽/шт</span></div>
+                </div>
+
+                <div class="price-tag seasonal">
+                    <div class="price-tag-emoji">🎃</div>
+                    <div class="price-tag-name">Тыква мускатная</div>
+                    <div class="price-tag-unit">Сезон 2025</div>
+                    <div class="price-tag-value">35 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-badge badge-new">Сезон</div>
+                </div>
+
+                <div class="price-tag seasonal">
+                    <div class="price-tag-emoji">🌽</div>
+                    <div class="price-tag-name">Кукуруза сахарная</div>
+                    <div class="price-tag-unit">Молодая</div>
+                    <div class="price-tag-value">40 <span class="currency">₽/шт</span></div>
+                </div>
+
+                <div class="price-tag">
+                    <div class="price-tag-emoji">🥕</div>
+                    <div class="price-tag-name">Морковь молодая</div>
+                    <div class="price-tag-unit">Липецк</div>
+                    <div class="price-tag-value">38 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-old">48 ₽/кг</div>
+                    <div class="price-tag-badge badge-sale">−20%</div>
+                </div>
+
+                <div class="price-tag fruit">
+                    <div class="price-tag-emoji">🫐</div>
+                    <div class="price-tag-name">Черника лесная</div>
+                    <div class="price-tag-unit">Кубань</div>
+                    <div class="price-tag-value">250 <span class="currency">₽/кг</span></div>
+                    <div class="price-tag-badge badge-local">Локальное</div>
+                </div>
+
+                <div class="price-tag greens">
+                    <div class="price-tag-emoji">🧄</div>
+                    <div class="price-tag-name">Чеснок молодой</div>
+                    <div class="price-tag-unit">Крым</div>
+                    <div class="price-tag-value">150 <span class="currency">₽/кг</span></div>
+                </div>
+
+                <div class="price-tag">
+                    <div class="price-tag-emoji">🍆</div>
+                    <div class="price-tag-name">Баклажаны</div>
+                    <div class="price-tag-unit">Астрахань</div>
+                    <div class="price-tag-value">95 <span class="currency">₽/кг</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Атмосфера -->
+        <section id="atmosphere">
+            <h2 class="section-title"><span>✨</span> Атмосфера и концепция</h2>
+            <p class="section-subtitle">Натуральные материалы, экологичный дизайн и фермерский дух в каждой детали</p>
+
+            <div class="atmosphere-section">
+                <div class="atmosphere-grid">
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">🪵</div>
+                        <div class="atmosphere-label">Деревянные стеллажи<br><small>Массив сосны</small></div>
+                    </div>
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">📦</div>
+                        <div class="atmosphere-label">Крафт-упаковка<br><small>Переработка 100%</small></div>
+                    </div>
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">💡</div>
+                        <div class="atmosphere-label">Тёплый свет<br><small>LED 3000K</small></div>
+                    </div>
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">🌱</div>
+                        <div class="atmosphere-label">Живые растения<br><small>Зелёные стены</small></div>
+                    </div>
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">🧺</div>
+                        <div class="atmosphere-label">Плетёные корзины<br><small>Ручная работа</small></div>
+                    </div>
+                    <div class="atmosphere-item">
+                        <div class="atmosphere-emoji">📝</div>
+                        <div class="atmosphere-label">Меловые ценники<br><small>Обновляемые</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-title">🥬 Зелёный Угол</div>
+        <p class="footer-desc">Овощная лавка с фермерскими продуктами, сезонным ассортиментом и честными ценами. Мы открываемся там, где вас ждут.</p>
+
+        <div class="footer-info">
+            <div class="footer-info-item">
+                <span>📍</span>
+                <span>Локация выбирается через Scout ГИС</span>
+            </div>
+            <div class="footer-info-item">
+                <span>📐</span>
+                <span>Торговый зал ~50 м²</span>
+            </div>
+            <div class="footer-info-item">
+                <span>🌿</span>
+                <span>4 зоны • 40+ SKU</span>
+            </div>
+            <div class="footer-info-item">
+                <span>💰</span>
+                <span>Средний чек ~650 ₽</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Макет витрины для презентации арендодателям и инвесторам • Проект Scout «Зелёный Угол» • 2025
+        </div>
+    </footer>
+
+</body>
+</html>
