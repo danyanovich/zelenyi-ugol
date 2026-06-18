@@ -717,3 +717,200 @@ export function formatAmount(amount: number): string {
   if (amount >= 1000) return `${(amount / 1000).toFixed(1)} кг`;
   return `${Math.round(amount)} г`;
 }
+
+// --- Shawarma Shop Shared Types & Data ---
+
+export type OrderStatus = "pending" | "accepted" | "completed" | "cancelled";
+
+export type MenuOption = {
+  id: string;
+  name: string;
+  type: string;
+  priceDelta: number;
+  isAvailable: boolean;
+};
+
+export type MenuItem = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  price: number;
+  currency: string;
+  imageUrl: string;
+  isAvailable: boolean;
+  prepTimeMinutes: number;
+  sortOrder: number;
+  options: MenuOption[];
+};
+
+export type MenuResponse = {
+  updatedAt: string;
+  items: MenuItem[];
+};
+
+export type CartItem = {
+  menuItemId: string;
+  qty: number;
+  selectedOptions: string[];
+};
+
+export type OrderRequest = {
+  idempotencyKey: string;
+  customer: {
+    name: string;
+    phone: string;
+  };
+  pickup: {
+    type: "asap" | "timeslot";
+    slotId: string;
+  };
+  items: CartItem[];
+};
+
+export type OrderResponse = {
+  orderId: string;
+  orderNumber: string;
+  status: "accepted";
+  total: number;
+  currency: "RUB";
+  pickup: {
+    readyAt: string;
+    slotLabel: string;
+  };
+};
+
+export type Slot = {
+  id: string;
+  label: string;
+  readyAt: string;
+  isAvailable: boolean;
+  capacityLeft: number;
+};
+
+export type SlotsResponse = {
+  generatedAt: string;
+  asap: {
+    readyAt: string;
+    etaMinutes: number;
+  };
+  slots: Slot[];
+};
+
+export type AdminOrder = {
+  id: string;
+  orderNumber: string;
+  status: OrderStatus;
+  customerName: string;
+  customerPhone: string;
+  totalAmount: number;
+  currency: "RUB";
+  pickupSlotAt: string;
+  createdAt: string;
+  items: {
+    menuItemId: string;
+    name: string;
+    qty: number;
+    selectedOptions: string[];
+  }[];
+};
+
+export const menuItems: MenuItem[] = [
+  {
+    id: "item_chicken_classic",
+    slug: "chicken-classic",
+    name: "Классическая шаурма с курицей",
+    description: "Сочное куриное бедро, свежие томаты, огурцы, капуста, фирменный соус",
+    price: 280,
+    currency: "RUB",
+    imageUrl: "/images/chicken-classic.svg",
+    isAvailable: true,
+    prepTimeMinutes: 10,
+    sortOrder: 1,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  },
+  {
+    id: "item_chicken_big",
+    slug: "chicken-big",
+    name: "Большая шаурма с курицей",
+    description: "Двойная порция сочной курицы, томаты, огурцы, фирменный соус",
+    price: 350,
+    currency: "RUB",
+    imageUrl: "/images/chicken-big.svg",
+    isAvailable: true,
+    prepTimeMinutes: 12,
+    sortOrder: 2,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  },
+  {
+    id: "item_beef_spicy",
+    slug: "beef-spicy",
+    name: "Острая шаурма с говядиной",
+    description: "Пряная говядина гриль, халапеньо, томаты, красный лук, острый соус",
+    price: 380,
+    currency: "RUB",
+    imageUrl: "/images/beef-spicy.svg",
+    isAvailable: true,
+    prepTimeMinutes: 15,
+    sortOrder: 3,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  },
+  {
+    id: "item_falafel_green",
+    slug: "falafel-green",
+    name: "Зелёный фалафель",
+    description: "Хрустящий фалафель, хумус, листья салата, огурцы, соус тахини",
+    price: 260,
+    currency: "RUB",
+    imageUrl: "/images/falafel-green.svg",
+    isAvailable: true,
+    prepTimeMinutes: 8,
+    sortOrder: 4,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  },
+  {
+    id: "item_mix_signature",
+    slug: "mix-signature",
+    name: "Фирменный микс",
+    description: "Микс курицы и говядины, сырный соус, картофель фри, маринованные огурчики",
+    price: 410,
+    currency: "RUB",
+    imageUrl: "/images/mix-signature.svg",
+    isAvailable: true,
+    prepTimeMinutes: 14,
+    sortOrder: 5,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  },
+  {
+    id: "item_veggie_hot",
+    slug: "veggie-hot",
+    name: "Овощная острая",
+    description: "Кабачки гриль, перец, томаты, моцарелла, соус песто, халапеньо",
+    price: 290,
+    currency: "RUB",
+    imageUrl: "/images/veggie-hot.svg",
+    isAvailable: true,
+    prepTimeMinutes: 10,
+    sortOrder: 6,
+    options: [
+      { id: "opt_cheese", name: "Сырный соус", type: "addon", priceDelta: 40, isAvailable: true },
+      { id: "opt_spicy", name: "Острый халапеньо", type: "addon", priceDelta: 30, isAvailable: true }
+    ]
+  }
+];
+
