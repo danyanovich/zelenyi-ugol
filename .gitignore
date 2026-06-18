@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env.local
+.env
+
+# Large data files exceeding GitHub's 100MB limit
+south-fed-district-260507.osm.pbf
+krasnodar_buildings.geojson

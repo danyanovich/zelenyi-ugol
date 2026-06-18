@@ -1,0 +1,41 @@
+---
+import { recipes, vegetables, products, productCategories } from "@ovoshi/shared";
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import Hero from "@/components/Hero.astro";
+import RecipeCard from "@/components/RecipeCard.astro";
+---
+
+<MainLayout title="Овощи — ресторанные рецепты и калькулятор" description="Свежие овощи по доступным ценам. Рецепты с калькулятором ингредиентов. Узнайте, что приготовить.">
+  <SiteHeader />
+  <Hero />
+
+  <section class="section" id="recipes">
+    <div class="section__inner">
+      <div class="section__header">
+        <p class="section__label">Рецепты</p>
+        <h2 class="section__title">Что приготовить</h2>
+        <p class="section__subtitle">От классического борща до запечённых овощей — выбирайте блюдо и рассчитывайте ингредиенты на любое количество порций</p>
+      </div>
+      <div class="recipes-grid">
+        {recipes.map((recipe) => <RecipeCard recipe={recipe} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="section__inner">
+      <div class="section__header">
+        <p class="section__label">Магазин</p>
+        <h2 class="section__title">Наш ассортимент</h2>
+        <p class="section__subtitle">Свежие овощи, фрукты, ягоды, орехи, сухофрукты, зелень и бобовые. {products.length} товаров в каталоге.</p>
+      </div>
+      <div style="text-align:center">
+        <a href="/assortment" class="btn btn--primary">Смотреть весь ассортимент</a>
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</MainLayout>

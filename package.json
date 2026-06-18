@@ -1,0 +1,25 @@
+{
+  "name": "lavka-site-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:web": "npm run dev -w @ovoshi/web",
+    "dev:api": "npm run dev -w @ovoshi/api",
+    "dev:all": "concurrently -k -n gis,api,web \"npm run dev\" \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "vite build && npm run build -w @ovoshi/shared && npm run build -w @ovoshi/web",
+    "check": "npm run check -w @ovoshi/shared && npm run check -w @ovoshi/web",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

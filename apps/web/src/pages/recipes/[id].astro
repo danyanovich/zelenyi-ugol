@@ -1,0 +1,251 @@
+---
+import { recipes, vegetables, getSimilarRecipes } from "@ovoshi/shared";
+import type { Recipe } from "@ovoshi/shared";
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import RecipeCalculator from "@/components/RecipeCalculator.astro";
+import RecipeCard from "@/components/RecipeCard.astro";
+
+export async function getStaticPaths() {
+  return recipes.map((recipe) => ({
+    params: { id: recipe.id },
+    props: { recipe },
+  }));
+}
+
+const { recipe } = Astro.props as { recipe: Recipe };
+const vegMap = new Map(vegetables.map(v => [v.id, v]));
+const similar = getSimilarRecipes(recipe.id, 3);
+const isGen = recipe.id.startsWith("recipe_gen_");
+---
+
+<MainLayout title={`${recipe.name} — рецепт с калькулятором`} description={recipe.description}>
+  <SiteHeader />
+
+  <section class="recipe-hero" style={`background: ${recipe.image}`}>
+    <div class="recipe-hero__content">
+      <span class="recipe-hero__badge">{recipe.category}</span>
+      <h1 class="recipe-hero__name">{recipe.name}</h1>
+      <p class="recipe-hero__desc">{recipe.description}</p>
+    </div>
+  </section>
+
+  <div class="recipe-meta">
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Подготовка</span>
+      <span class="recipe-meta__value">{recipe.prepTime} мин</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Приготовление</span>
+      <span class="recipe-meta__value">{recipe.cookTime > 0 ? `${recipe.cookTime} мин` : "—"}</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Всего</span>
+      <span class="recipe-meta__value recipe-meta__value--accent">{recipe.prepTime + recipe.cookTime} мин</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Сложность</span>
+      <span class="recipe-meta__value">{recipe.difficulty}</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Калории</span>
+      <span class="recipe-meta__value">~{recipe.calories} ккал</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Порции</span>
+      <span class="recipe-meta__value">{recipe.defaultPortions}</span>
+    </div>
+    <div class="recipe-meta__item">
+      <span class="recipe-meta__label">Ингредиентов</span>
+      <span class="recipe-meta__value">{recipe.ingredients.length}</span>
+    </div>
+  </div>
+
+  <div class="recipe-content">
+    <div>
+      <RecipeCalculator recipe={recipe} />
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;margin-top:32px">
+        <div class="recipe-info" style="margin-bottom:0">
+          <h2>Ингредиенты</h2>
+        </div>
+        <button class="btn" style="background:var(--cream-dark);color:var(--brown);font-size:0.85rem;padding:8px 16px" data-add-list data-recipe-id={recipe.id}>
+          + В список покупок
+        </button>
+      </div>
+      <div class="recipe-ingredients">
+        {recipe.ingredients.map((ing) => {
+          const veg = vegMap.get(ing.vegetableId);
+          const amount = ing.amount * recipe.defaultPortions;
+          const amountStr = amount >= 1000 ? `${(amount / 1000).toFixed(1)} кг` : `${Math.round(amount)} г`;
+          return (
+            <div class="recipe-ingredient">
+              <span style="display:flex;align-items:center;gap:8px">
+                <span class="recipe-ingredient__dot" style={`background:${veg?.color || "#ccc"}`}></span>
+                <span class="recipe-ingredient__name">{veg?.name || ing.vegetableId}</span>
+              </span>
+              <span class="recipe-ingredient__amount">{amountStr}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="recipe-tip">
+        <strong>Совет шефа</strong>
+        <p>{recipe.tip}</p>
+      </div>
+
+      <div class="recipe-tools">
+        <h2>Посуда и инструменты</h2>
+        <div class="recipe-tools__list">
+          {recipe.tools.map((tool) => <span class="recipe-tools__tag">{tool}</span>)}
+        </div>
+      </div>
+
+      <div class="recipe-steps">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <h2>Приготовление</h2>
+          <button class="btn" style="background:var(--green);color:white;font-size:0.85rem;padding:8px 16px" data-cook-mode>
+            Пошаговый режим
+          </button>
+        </div>
+        <ol>
+          {recipe.instructions.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  {similar.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="section__inner">
+        <div class="section__header">
+          <p class="section__label">Похожие рецепты</p>
+          <h2 class="section__title">Вам также может понравиться</h2>
+        </div>
+        <div class="recipes-grid">
+          {similar.map((r) => <RecipeCard recipe={r} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="cook-overlay" data-cook-overlay hidden>
+    <div class="cook-overlay__inner">
+      <div class="cook-overlay__header">
+        <span class="cook-overlay__title">{recipe.name}</span>
+        <button class="cook-overlay__close" data-cook-close>&times;</button>
+      </div>
+      <div class="cook-overlay__body">
+        <div class="cook-overlay__step" data-cook-step></div>
+      </div>
+      <div class="cook-overlay__nav">
+        <button class="btn" data-cook-prev disabled>Назад</button>
+        <span data-cook-progress>1 / {recipe.instructions.length}</span>
+        <button class="btn btn--primary" data-cook-next>Вперёд</button>
+      </div>
+    </div>
+  </div>
+
+  <SiteFooter />
+</MainLayout>
+
+<script define:vars={{ recipe }}>
+  const STORAGE_KEY = "ovoshi-shopping-list";
+  const addBtn = document.querySelector("[data-add-list]");
+
+  if (addBtn) {
+    const updateBtn = () => {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const inList = list.includes(recipe.id);
+      addBtn.textContent = inList ? "✓ В списке" : "+ В список покупок";
+      addBtn.style.background = inList ? "var(--accent-soft)" : "var(--cream-dark)";
+    };
+    updateBtn();
+
+    addBtn.addEventListener("click", () => {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const idx = list.indexOf(recipe.id);
+      if (idx === -1) {
+        list.push(recipe.id);
+      } else {
+        list.splice(idx, 1);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBtn();
+    });
+  }
+
+  const overlay = document.querySelector("[data-cook-overlay]");
+  const cookBtn = document.querySelector("[data-cook-mode]");
+  const closeBtn = document.querySelector("[data-cook-close]");
+  const stepEl = document.querySelector("[data-cook-step]");
+  const prevBtn = document.querySelector("[data-cook-prev]");
+  const nextBtn = document.querySelector("[data-cook-next]");
+  const progressEl = document.querySelector("[data-cook-progress]");
+  const steps = recipe.instructions;
+  let currentStep = 0;
+
+  const showStep = (i) => {
+    currentStep = i;
+    prevBtn.disabled = i === 0;
+    nextBtn.textContent = i === steps.length - 1 ? "Готово" : "Вперёд";
+    progressEl.textContent = `${i + 1} / ${steps.length}`;
+    stepEl.innerHTML = `
+      <span class="cook-overlay__num">${i + 1}</span>
+      <p class="cook-overlay__text">${steps[i]}</p>
+    `;
+    document.querySelector("[data-cook-overlay]").scrollTop = 0;
+  };
+
+  if (cookBtn) {
+    cookBtn.addEventListener("click", () => {
+      currentStep = 0;
+      showStep(0);
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) showStep(currentStep - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      if (currentStep < steps.length - 1) {
+        showStep(currentStep + 1);
+      } else {
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (overlay.hidden) return;
+    if (e.key === "Escape") {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+    if (e.key === "ArrowLeft" && currentStep > 0) showStep(currentStep - 1);
+    if (e.key === "ArrowRight" && currentStep < steps.length - 1) showStep(currentStep + 1);
+  });
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import type { Recipe } from "@ovoshi/shared";
+
+type Props = {
+  recipe: Recipe;
+};
+
+const { recipe } = Astro.props;
+---
+
+<a href={`/recipes/${recipe.id}`} class="recipe-card">
+  <div class="recipe-card__image" style={`background: ${recipe.image}`}>
+    <span class="recipe-card__badge">{recipe.category}</span>
+    <div class="recipe-card__name">{recipe.name}</div>
+  </div>
+  <div class="recipe-card__body">
+    <p class="recipe-card__desc">{recipe.description}</p>
+    <div class="recipe-card__meta">
+      <span>{recipe.prepTime + recipe.cookTime} мин</span>
+      <span>{recipe.difficulty}</span>
+      <span>{recipe.ingredients.length} ингр.</span>
+    </div>
+    <div class="recipe-card__link">
+      Смотреть рецепт →
+    </div>
+  </div>
+</a>

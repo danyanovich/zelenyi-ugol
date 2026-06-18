@@ -1,0 +1,14 @@
+---
+import KitchenBoard from "@/components/KitchenBoard.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { apiBaseUrl } from "@/lib/api";
+---
+
+<MainLayout
+  title="Заказы"
+  description="Экран заказов для работы на точке."
+>
+  <main class="page-shell">
+    <KitchenBoard apiBaseUrl={apiBaseUrl} />
+  </main>
+</MainLayout>

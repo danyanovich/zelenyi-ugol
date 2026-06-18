@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout - Таблица Локаций</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f3f4f6;
+            overflow: auto;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        tr:hover {
+            background-color: #f9fafb;
+        }
+        .actions {
+            text-align: right;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+        .status-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #22c55e;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .row-checked {
+            background-color: #f0fdf4 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Сохраненные локации</h1>
+        <a href="index.html" class="btn-secondary" style="text-decoration: none;">Вернуться на карту</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название / Адрес</th>
+                <th>Статус</th>
+                <th>Площадь (м²)</th>
+                <th>Аренда (₽/мес)</th>
+                <th>Заметки</th>
+                <th class="actions">Действия</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+            <!-- Строки таблицы -->
+        </tbody>
+    </table>
+    <div id="empty-state" class="empty-state" style="display: none;">
+        Нет сохраненных точек. Перейдите на карту, чтобы добавить локации.
+    </div>
+</div>
+
+<script>
+    const tableBody = document.getElementById('table-body');
+    const emptyState = document.getElementById('empty-state');
+    const tableEl = document.querySelector('table');
+    
+    let locations = JSON.parse(localStorage.getItem('scout_locations')) || [];
+
+    if (locations.length === 0) {
+        tableEl.style.display = 'none';
+        emptyState.style.display = 'block';
+    } else {
+        renderTable();
+    }
+
+    function renderTable() {
+        tableBody.innerHTML = '';
+        const sorted = [...locations].sort((a,b) => b.id - a.id);
+        
+        sorted.forEach(loc => {
+            const tr = document.createElement('tr');
+            if (loc.checked) tr.className = 'row-checked';
+            
+            tr.innerHTML = \`
+                <td>\${loc.name || 'Без названия'}</td>
+                <td>
+                    <label style="cursor:pointer; display:flex; align-items:center;">
+                        <input type="checkbox" class="status-checkbox" \${loc.checked ? 'checked' : ''} onchange="toggleCheck(\${loc.id}, this.checked)">
+                        \${loc.checked ? 'Проверено ✅' : 'Ожидает'}
+                    </label>
+                </td>
+                <td>\${loc.area || '—'}</td>
+                <td>\${loc.price || '—'}</td>
+                <td>\${loc.notes || '—'}</td>
+                <td class="actions">
+                    <button class="btn-primary" onclick="viewOnMap(\${loc.id})">На карте</button>
+                    <button class="btn-secondary" onclick="deleteLocation(\${loc.id})" style="margin-left: 8px;">Удалить</button>
+                </td>
+            \`;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    window.toggleCheck = function(id, isChecked) {
+        const idx = locations.findIndex(l => l.id === id);
+        if (idx !== -1) {
+            locations[idx].checked = isChecked;
+            localStorage.setItem('scout_locations', JSON.stringify(locations));
+            renderTable(); // re-render to update classes and text
+        }
+    }
+
+    window.viewOnMap = function(id) {
+        window.location.href = \`index.html?loc_id=\${id}\`;
+    }
+
+    window.deleteLocation = function(id) {
+        if (confirm('Вы уверены, что хотите удалить эту локацию?')) {
+            locations = locations.filter(l => l.id !== id);
+            localStorage.setItem('scout_locations', JSON.stringify(locations));
+            if (locations.length === 0) {
+                tableEl.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                renderTable();
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

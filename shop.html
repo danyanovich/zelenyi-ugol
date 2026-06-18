@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зелёный Угол — Свежие овощи и фрукты с кубанских грядок у вашего дома</title>
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="shop.html" class="logo">
+            <span>🌿</span> Зелёный Угол
+        </a>
+        <div class="nav-links">
+            <a href="#catalog" class="nav-link active">Каталог</a>
+            <a href="#builder" class="nav-link">Собрать Корзину</a>
+            <a href="#farmers" class="nav-link">Наши Фермеры</a>
+            <a href="index.html" class="nav-link" style="color: var(--accent); font-weight: bold;">📊 Аналитика Локаций (ГИС)</a>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-icon-cart" onclick="toggleCart(true)">
+                🛒 Корзина <span id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Главный баннер (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">🌟 Доставка из эко-лавок за 15 минут</span>
+            <h1 class="hero-title">Кубанские <span>витамины</span> прямо к вашему столу</h1>
+            <p class="hero-desc">
+                Сочные томаты, хрустящие огурцы и свежая зелень от местных фермеров. Собираем заказ за 2 минуты, везем в специальных термосумках, сохраняя свежесть утренней грядки.
+            </p>
+            <div class="hero-actions">
+                <a href="#catalog" class="btn-primary" style="text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 600; display: inline-block;">В каталог 🥬</a>
+                <a href="#builder" class="btn-secondary" style="text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 600; display: inline-block;">Конструктор корзин 🧺</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <!-- Красивое SVG представление свежих овощей, чтобы избежать пустых картинок -->
+            <svg viewBox="0 0 500 400" width="100%" height="auto" style="max-width: 450px;">
+                <defs>
+                    <linearGradient id="tomato-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F87171" />
+                        <stop offset="100%" stop-color="#DC2626" />
+                    </linearGradient>
+                    <linearGradient id="cucumber-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#34D399" />
+                        <stop offset="100%" stop-color="#059669" />
+                    </linearGradient>
+                    <linearGradient id="leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6EE7B7" />
+                        <stop offset="100%" stop-color="#047857" />
+                    </linearGradient>
+                </defs>
+                <!-- Корзина -->
+                <path d="M100 240 L400 240 L370 360 L130 360 Z" fill="#D97706" opacity="0.8" />
+                <path d="M80 240 L420 240 L420 210 L80 210 Z" fill="#B45309" />
+                <path d="M150 210 Q250 100 350 210" fill="none" stroke="#B45309" stroke-width="12" />
+                
+                <!-- Помидоры -->
+                <circle cx="180" cy="210" r="45" fill="url(#tomato-grad)" />
+                <path d="M180 165 Q180 155 175 160 Q170 165 180 165 Z" fill="#047857" />
+                
+                <circle cx="230" cy="230" r="40" fill="url(#tomato-grad)" />
+                
+                <!-- Огурцы -->
+                <rect x="260" y="150" width="45" height="110" rx="20" transform="rotate(30, 260, 150)" fill="url(#cucumber-grad)" />
+                <rect x="130" y="190" width="35" height="90" rx="17" transform="rotate(-40, 130, 190)" fill="url(#cucumber-grad)" />
+                
+                <!-- Зелень/Листья -->
+                <path d="M220 180 Q250 110 270 180 Z" fill="url(#leaf-grad)" />
+                <path d="M245 190 Q290 120 310 190 Z" fill="url(#leaf-grad)" opacity="0.9" />
+                <path d="M190 195 Q140 130 170 195 Z" fill="url(#leaf-grad)" opacity="0.85" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Полоса проверки доставки -->
+    <div class="delivery-bar">
+        <div class="delivery-info">
+            <div class="delivery-icon">🚚</div>
+            <div class="delivery-text">
+                <h3>Проверьте зону быстрой доставки</h3>
+                <p>Мы доставляем из ближайшей лавки в «золотых» зонах высокой плотности</p>
+            </div>
+        </div>
+        <div class="delivery-check">
+            <input type="text" id="delivery-address" placeholder="Введите ваш адрес в Краснодаре...">
+            <button class="btn-primary" onclick="openDeliveryMap()" style="border-radius: 12px; font-weight: 600; cursor: pointer;">На карте 🗺️</button>
+        </div>
+    </div>
+
+    <!-- Каталог товаров -->
+    <section class="catalog-section" id="catalog">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Свежий <span>урожай</span> сегодня</h2>
+                <p style="color: var(--text-muted); margin: 8px 0 0 0;">Сбор и доставка день-в-день прямо из фермерских хозяйств</p>
+            </div>
+            <div class="category-tabs">
+                <div class="category-tab active" onclick="filterCatalog('all', this)">Все</div>
+                <div class="category-tab" onclick="filterCatalog('vegetables', this)">Овощи</div>
+                <div class="category-tab" onclick="filterCatalog('fruits', this)">Фрукты</div>
+                <div class="category-tab" onclick="filterCatalog('greens', this)">Зелень и Ягоды</div>
+                <div class="category-tab" onclick="filterCatalog('sets', this)">Наборы</div>
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            <!-- Карточки товаров будут добавлены через JS -->
+        </div>
+    </section>
+
+    <!-- Интерактивный Конструктор Корзин -->
+    <section class="basket-builder-section" id="builder">
+        <div class="builder-container">
+            <div class="builder-view">
+                <span class="basket-illustration">🧺</span>
+                <h2 style="margin: 0 0 10px 0; font-size: 1.8rem; font-weight: 800;">Ваша Эко-Корзина</h2>
+                <p style="color: var(--text-muted); margin: 0 0 20px 0;">Ингредиенты внутри корзины. Вес и скидка рассчитываются автоматически!</p>
+                <div class="builder-ingredients" id="builder-ingredients">
+                    <p style="color: #94A3B8; font-style: italic;">Корзина пуста. Добавьте свежие ингредиенты справа!</p>
+                </div>
+                <div style="border-top: 1px solid #E2E8F0; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <div style="text-align: left;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Итоговый вес: <strong id="builder-weight">0 кг</strong></span>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Скидка за объем: <strong id="builder-discount" style="color: var(--primary);">0%</strong></span>
+                    </div>
+                    <div>
+                        <span style="font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-right: 15px;" id="builder-total-price">0 ₽</span>
+                        <button class="btn-primary" onclick="addBuilderBasketToCart()" style="border-radius: 12px; font-weight: 600; padding: 12px 24px;">В корзину 🛒</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="builder-controls">
+                <h2 style="margin: 0 0 10px 0; font-size: 1.8rem; font-weight: 800;">Конструктор Витаминов</h2>
+                <p style="color: var(--text-muted); margin: 0 0 25px 0;">Создайте идеальный микс. При достижении веса от 3 кг — скидка 10%, от 5 кг — 15% на всё содержимое корзины!</p>
+                <div class="builder-grid">
+                    <div class="builder-item" onclick="addIngredient('🍅', 'Розовый томат', 150, 0.2)">
+                        <span class="builder-item-icon">🍅</span>
+                        <span class="builder-item-name">Томат Розовый</span>
+                        <span class="builder-item-price">150 ₽ (0.2 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🥒', 'Огурец Луховицкий', 120, 0.15)">
+                        <span class="builder-item-icon">🥒</span>
+                        <span class="builder-item-name">Огурец</span>
+                        <span class="builder-item-price">120 ₽ (0.15 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🥔', 'Молодой картофель', 60, 0.5)">
+                        <span class="builder-item-icon">🥔</span>
+                        <span class="builder-item-name">Картофель</span>
+                        <span class="builder-item-price">60 ₽ (0.5 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🥕', 'Морковь сочная', 50, 0.3)">
+                        <span class="builder-item-icon">🥕</span>
+                        <span class="builder-item-name">Морковь</span>
+                        <span class="builder-item-price">50 ₽ (0.3 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🧅', 'Лук Ялтинский', 90, 0.25)">
+                        <span class="builder-item-icon">🧅</span>
+                        <span class="builder-item-name">Ялтинский лук</span>
+                        <span class="builder-item-price">90 ₽ (0.25 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🥦', 'Брокколи БИО', 180, 0.35)">
+                        <span class="builder-item-icon">🥦</span>
+                        <span class="builder-item-name">Брокколи</span>
+                        <span class="builder-item-price">180 ₽ (0.35 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🥬', 'Салат Айсберг', 110, 0.2)">
+                        <span class="builder-item-icon">🥬</span>
+                        <span class="builder-item-name">Салат Айсберг</span>
+                        <span class="builder-item-price">110 ₽ (0.2 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🧄', 'Чеснок кубанский', 80, 0.1)">
+                        <span class="builder-item-icon">🧄</span>
+                        <span class="builder-item-name">Чеснок</span>
+                        <span class="builder-item-price">80 ₽ (0.1 кг)</span>
+                    </div>
+                    <div class="builder-item" onclick="addIngredient('🌶️', 'Перец Чили', 70, 0.05)">
+                        <span class="builder-item-icon">🌶️</span>
+                        <span class="builder-item-name">Перец Чили</span>
+                        <span class="builder-item-price">70 ₽ (0.05 кг)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция фермеров -->
+    <section class="farmers-section" id="farmers">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 50px auto;">
+            <span style="color: var(--primary); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px;">Фермерская экосистема</span>
+            <h2 style="font-size: 2.2rem; font-weight: 800; margin: 10px 0 0 0;">Лица нашей свежести</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Мы работаем напрямую с хозяйствами Краснодарского края, минуя склады и посредников. Доставка с поля в магазин занимает не более 4 часов.</p>
+        </div>
+        <div class="farmers-grid">
+            <div class="farmer-card">
+                <div class="farmer-photo-box">👨‍🌾</div>
+                <h3 class="farmer-name">Семья Савченко</h3>
+                <span class="farmer-region">📍 Абинский район</span>
+                <p class="farmer-desc">
+                    Выращивают самые ароматные грунтовые розовые томаты. «Секрет вкуса в кубанском солнце и поливе родниковой водой»
+                </p>
+            </div>
+            <div class="farmer-card">
+                <div class="farmer-photo-box">👩‍🌾</div>
+                <h3 class="farmer-name">Елена Коваленко</h3>
+                <span class="farmer-region">📍 Динской район</span>
+                <p class="farmer-desc">
+                    Поставляет свежайшую зелень, кинзу и хрустящую рукколу. Круглогодично выращивает зелень на натуральных биогумусах.
+                </p>
+            </div>
+            <div class="farmer-card">
+                <div class="farmer-photo-box">👨‍🌾</div>
+                <h3 class="farmer-name">Игорь Бородин</h3>
+                <span class="farmer-region">📍 Белореченский район</span>
+                <p class="farmer-desc">
+                    Специализируется на выращивании сладкой крупной клубники и ранней моркови на песчаных почвах предгорья.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Выдвижная корзина (Slide Cart) -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)">
+        <div class="cart-drawer" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h2>🛒 Ваш заказ</h2>
+                <button class="btn-close-cart" onclick="toggleCart(false)">×</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Элементы корзины -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Итого:</span>
+                    <span class="cart-total-price" id="cart-total-price">0 ₽</span>
+                </div>
+                <!-- Форма заказа -->
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                    <input type="text" id="order-phone" placeholder="Телефон для подтверждения" style="padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-family: inherit;">
+                    <input type="text" id="order-address" placeholder="Адрес доставки" style="padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-family: inherit;">
+                    <select id="order-time" style="padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-family: inherit; background: white;">
+                        <option>Доставить как можно быстрее (15-20 мин)</option>
+                        <option>Сегодня с 18:00 до 20:00</option>
+                        <option>Сегодня с 20:00 до 22:00</option>
+                        <option>Завтра с 10:00 до 12:00</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="submitOrder()" style="width: 100%; border-radius: 12px; font-weight: 600; padding: 14px; font-size: 1rem; cursor: pointer;">Оформить Быструю Доставку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно карты зоны доставки -->
+    <div class="map-modal-overlay" id="map-modal" onclick="closeDeliveryMap()">
+        <div class="map-modal-content" onclick="event.stopPropagation()">
+            <div class="map-modal-header">
+                <h2>📍 Зоны сверхбыстрой доставки «Зелёный Угол»</h2>
+                <button class="btn-secondary" onclick="closeDeliveryMap()" style="border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 18px;">×</button>
+            </div>
+            <div id="delivery-map"></div>
+            <div style="padding: 15px 20px; background: #ECFDF5; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+                <span id="delivery-result-text" style="font-weight: 600; color: var(--primary);">Кликните на карту, чтобы проверить адрес...</span>
+                <button class="btn-primary" id="btn-use-coords" onclick="useCoords()" style="border-radius: 8px; display: none;">Выбрать эту точку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <span class="footer-logo"><span>🌿</span> Зелёный Угол</span>
+        <p>Овощная лавка у дома. Кубанские фермеры — каждый день.</p>
+        <div class="footer-copyright">
+            &copy; 2026 Зелёный Угол. ИП Данилович. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Данные товаров
+        const products = [
+            { id: 1, name: 'Кубанские томаты Розовые', category: 'vegetables', price: 169, unit: 'кг', weight: 1.0, isFresh: true, icon: '🍅', farmer: 'Семья Савченко' },
+            { id: 2, name: 'Огурцы Луховицкие хрустящие', category: 'vegetables', price: 129, unit: 'кг', weight: 1.0, isFresh: true, icon: '🥒', farmer: 'Динской Тепличный' },
+            { id: 3, name: 'Молодой картофель сортовой', category: 'vegetables', price: 65, unit: 'кг', weight: 1.0, isFresh: false, icon: '🥔', farmer: 'КФХ Бородин' },
+            { id: 4, name: 'Клубника Белореченская', category: 'greens', price: 299, unit: 'уп (500г)', weight: 0.5, isFresh: true, icon: '🍓', farmer: 'Игорь Бородин' },
+            { id: 5, name: 'Краснодарские яблоки Симиренко', category: 'fruits', price: 95, unit: 'кг', weight: 1.0, isFresh: false, icon: '🍏', farmer: 'Сады Кубани' },
+            { id: 6, name: 'Зелень фермерская (Микс)', category: 'greens', price: 79, unit: 'пучок', weight: 0.15, isFresh: true, icon: '🌿', farmer: 'Елена Коваленко' },
+            { id: 7, name: 'Набор «Кубанский Борщ»', category: 'sets', price: 249, unit: 'набор', weight: 2.5, isFresh: true, icon: '🍲', farmer: 'Лавка Микс' },
+            { id: 8, name: 'Овощи на гриле (Эко-Набор)', category: 'sets', price: 319, unit: 'набор', weight: 1.8, isFresh: true, icon: '🔥', farmer: 'Лавка Микс' }
+        ];
+
+        // Состояние корзины
+        let cart = [];
+        // Состояние конструктора корзины
+        let builderIngredients = [];
+
+        // Инициализация каталога
+        function renderCatalog(items) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            items.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image-box">
+                        ${p.isFresh ? '<span class="product-badge">С Утра с Грядки ☀</span>' : ''}
+                        <div style="font-size: 5rem;">${p.icon}</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${p.name}</h3>
+                        <div class="product-meta">
+                            <span>Упаковка: ${p.unit}</span>
+                            <span class="product-farmer">👨‍🌾 ${p.farmer}</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">${p.price} ₽ <span>/${p.unit}</span></span>
+                            <button class="btn-add-to-cart" onclick="addToCart(${p.id})">+</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCatalog(category, tabEl) {
+            // Смена активного класса вкладки
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            tabEl.classList.add('active');
+
+            if (category === 'all') {
+                renderCatalog(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderCatalog(filtered);
+            }
+        }
+
+        // --- ЛОГИКА КОРЗИНЫ ---
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            const inCart = cart.find(item => item.id === productId);
+
+            if (inCart) {
+                inCart.quantity++;
+            } else {
+                cart.push({ ...prod, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Микро-анимация кнопки корзины
+            const btn = document.querySelector('.btn-icon-cart');
+            btn.style.transform = 'scale(1.1)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 200);
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total-price');
+            const itemsContainer = document.getElementById('cart-items');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            countEl.textContent = totalCount;
+            totalEl.textContent = `${totalPrice} ₽`;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="text-align:center; color:#94A3B8; margin-top:40px;">Корзина пуста 🛒</p>';
+                return;
+            }
+
+            itemsContainer.innerHTML = '';
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-item-icon">${item.icon}</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${item.price} ₽</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </div>
+                `;
+                itemsContainer.appendChild(row);
+            });
+        }
+
+        function changeQuantity(id, delta) {
+            const inCart = cart.find(item => item.id === id);
+            if (inCart) {
+                inCart.quantity += delta;
+                if (inCart.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== id);
+                }
+                updateCartUI();
+            }
+        }
+
+        function toggleCart(show) {
+            document.getElementById('cart-overlay').classList.toggle('active', show);
+        }
+
+        function submitOrder() {
+            const phone = document.getElementById('order-phone').value;
+            const address = document.getElementById('order-address').value;
+            
+            if (!phone || !address) {
+                alert('Пожалуйста, введите номер телефона и адрес доставки!');
+                return;
+            }
+
+            alert(`✅ Заказ успешно оформлен! Наш курьер уже собирает овощи. Доставка по адресу: ${address} будет выполнена в течение 15 минут.`);
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // --- КОНСТРУКТОР КОРЗИН ---
+        function addIngredient(icon, name, price, weight) {
+            builderIngredients.push({ icon, name, price, weight, id: Date.now() });
+            updateBuilderUI();
+        }
+
+        function removeIngredient(id) {
+            builderIngredients = builderIngredients.filter(ing => ing.id !== id);
+            updateBuilderUI();
+        }
+
+        function updateBuilderUI() {
+            const container = document.getElementById('builder-ingredients');
+            const weightEl = document.getElementById('builder-weight');
+            const discountEl = document.getElementById('builder-discount');
+            const totalEl = document.getElementById('builder-total-price');
+
+            if (builderIngredients.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #94A3B8; font-style: italic;">Корзина пуста. Добавьте свежие ингредиенты справа!</p>';
+                weightEl.textContent = '0 кг';
+                discountEl.textContent = '0%';
+                totalEl.textContent = '0 ₽';
+                return;
+            }
+
+            container.innerHTML = '';
+            let totalWeight = 0;
+            let rawPrice = 0;
+
+            builderIngredients.forEach(ing => {
+                totalWeight += ing.weight;
+                rawPrice += ing.price;
+
+                const tag = document.createElement('span');
+                tag.className = 'ingredient-tag';
+                tag.innerHTML = `${ing.icon} ${ing.name} (${ing.weight}кг) <span class="ingredient-remove" onclick="removeIngredient(${ing.id})">×</span>`;
+                container.appendChild(tag);
+            });
+
+            // Расчет скидки
+            let discount = 0;
+            if (totalWeight >= 5) {
+                discount = 15;
+            } else if (totalWeight >= 3) {
+                discount = 10;
+            }
+
+            const discountedPrice = Math.round(rawPrice * (1 - discount/100));
+
+            weightEl.textContent = `${totalWeight.toFixed(2)} кг`;
+            discountEl.textContent = `${discount}%`;
+            totalEl.textContent = `${discountedPrice} ₽`;
+            
+            // Сохраняем рассчитанную цену для функции добавления
+            totalEl.dataset.price = discountedPrice;
+            totalEl.dataset.weight = totalWeight;
+        }
+
+        function addBuilderBasketToCart() {
+            if (builderIngredients.length === 0) {
+                alert('Сначала соберите корзину, добавив ингредиенты!');
+                return;
+            }
+
+            const price = parseInt(document.getElementById('builder-total-price').dataset.price, 10);
+            const weight = parseFloat(document.getElementById('builder-total-price').dataset.weight);
+
+            const customBasket = {
+                id: Date.now(), // Уникальный ID
+                name: `Витаминный микс (${weight.toFixed(1)}кг)`,
+                price: price,
+                unit: 'корзина',
+                quantity: 1,
+                icon: '🧺',
+                farmer: 'Сборный набор'
+            };
+
+            cart.push(customBasket);
+            updateCartUI();
+            alert('🧺 Ваша кастомная корзина добавлена в общую корзину заказа!');
+            
+            // Сброс конструктора
+            builderIngredients = [];
+            updateBuilderUI();
+            toggleCart(true); // Показываем корзину
+        }
+
+        // --- ЛОГИКА КАРТЫ ДОСТАВКИ (LEAFLET) ---
+        let leafletMap;
+        let deliveryZones = [];
+        let selectedLocation = null;
+
+        // "Золотые зоны" по умолчанию для сверхбыстрой доставки
+        const presetZones = [
+            { id: 1700000001, name: 'ЖК Губернский (Кластер высоток)', lat: 45.093, lng: 39.015, radius: 350 },
+            { id: 1700000002, name: 'Восточно-Кругликовская (Панорама)', lat: 45.048, lng: 39.026, radius: 350 },
+            { id: 1700000003, name: 'ГМР (Новые очереди)', lat: 45.004, lng: 39.071, radius: 350 },
+            { id: 1700000004, name: 'ЮМР (Чекистов)', lat: 45.034, lng: 38.912, radius: 350 },
+            { id: 1700000005, name: 'Западный обход (Новые ЖК)', lat: 45.085, lng: 38.925, radius: 350 }
+        ];
+
+        function openDeliveryMap() {
+            document.getElementById('map-modal').classList.add('active');
+            
+            setTimeout(() => {
+                if (!leafletMap) {
+                    leafletMap = L.map('delivery-map').setView([45.0355, 38.9753], 12);
+                    
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(leafletMap);
+
+                    // Отрисовываем зоны доставки
+                    // Сначала берем сохраненные пользователем точки, если их нет — пресеты
+                    const saved = JSON.parse(localStorage.getItem('scout_locations'));
+                    const activeZones = (saved && saved.length > 0) ? saved : presetZones;
+
+                    activeZones.forEach(z => {
+                        // Золотой круг доставки 350 метров
+                        L.circle([z.lat, z.lng], {
+                            color: '#10B981',
+                            fillColor: '#10B981',
+                            fillOpacity: 0.2,
+                            radius: 350
+                        }).addTo(leafletMap).bindPopup(`Лавка: ${z.name}`);
+                    });
+
+                    // Обработка клика по карте
+                    let tempMarker;
+                    leafletMap.on('click', function(e) {
+                        const { lat, lng } = e.latlng;
+                        
+                        if (tempMarker) {
+                            tempMarker.setLatLng(e.latlng);
+                        } else {
+                            tempMarker = L.marker(e.latlng).addTo(leafletMap);
+                        }
+
+                        // Проверяем вхождение в зоны
+                        let isInside = false;
+                        let matchedZoneName = '';
+
+                        activeZones.forEach(z => {
+                            const d = getDistance(lat, lng, z.lat, z.lng);
+                            if (d <= 350) {
+                                isInside = true;
+                                matchedZoneName = z.name;
+                            }
+                        });
+
+                        const resText = document.getElementById('delivery-result-text');
+                        const useBtn = document.getElementById('btn-use-coords');
+
+                        if (isInside) {
+                            resText.innerHTML = `🎉 Отлично! Вы находитесь в зоне <strong>${matchedZoneName}</strong>. Доставка займет 15 минут!`;
+                            resText.style.color = '#10B981';
+                            selectedLocation = `Зона ${matchedZoneName} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+                            useBtn.style.display = 'block';
+                        } else {
+                            resText.innerHTML = `⚠️ К сожалению, эта точка вне зоны сверхбыстрой доставки. Доставим в течение 60 минут!`;
+                            resText.style.color = '#F59E0B';
+                            selectedLocation = `Кубань (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+                            useBtn.style.display = 'block';
+                        }
+                    });
+                } else {
+                    leafletMap.invalidateSize();
+                }
+            }, 100);
+        }
+
+        function closeDeliveryMap() {
+            document.getElementById('map-modal').classList.remove('active');
+        }
+
+        function useCoords() {
+            if (selectedLocation) {
+                document.getElementById('order-address').value = selectedLocation;
+                document.getElementById('delivery-address').value = selectedLocation;
+                closeDeliveryMap();
+            }
+        }
+
+        function getDistance(lat1, lon1, lat2, lon2) {
+            const R  = 6371e3;
+            const p1 = lat1 * Math.PI / 180;
+            const p2 = lat2 * Math.PI / 180;
+            const dp = (lat2 - lat1) * Math.PI / 180;
+            const dl = (lon2 - lon1) * Math.PI / 180;
+            const a  = Math.sin(dp/2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl/2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        // Инициализация каталога на старте
+        renderCatalog(products);
+    </script>
+</body>
+</html>

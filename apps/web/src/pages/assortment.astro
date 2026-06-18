@@ -1,0 +1,65 @@
+---
+import { products, productCategories, getVegetableRecipes } from "@ovoshi/shared";
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+---
+
+<MainLayout title="Ассортимент — овощи, фрукты, орехи, сухофрукты" description="Широкий ассортимент свежих овощей, фруктов, ягод, орехов, сухофруктов, зелени и бобовых. Цены за кг, шт и пучок.">
+  <SiteHeader />
+
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <h1>Ассортимент</h1>
+      <p>{products.length} товаров — овощи, фрукты, ягоды, орехи, сухофрукты, зелень и бобовые</p>
+    </div>
+  </section>
+
+  {productCategories.map((cat) => {
+    const catProducts = products.filter((p) => p.category === cat.id);
+    return (
+      <section class="section" id={cat.id}>
+        <div class="section__inner">
+          <div class="section__header" style="text-align:left">
+            <p class="section__label">{cat.label}</p>
+            <h2 class="section__title">{cat.label}</h2>
+            <p class="section__subtitle" style="margin-left:0">{catProducts.length} позиций</p>
+          </div>
+          <div class="ass-grid">
+            {catProducts.map((prod) => {
+              const initial = prod.name.slice(0, 1);
+              const vegId = prod.id.replace("prod_", "");
+              const recipes = cat.id === "овощи" ? getVegetableRecipes(vegId) : [];
+              return (
+                <details class="ass-card">
+                  <summary class="ass-card__visual" style={`background:${prod.color};cursor:pointer;list-style:none`}>
+                    {initial}
+                  </summary>
+                  <div class="ass-card__body">
+                    <div class="ass-card__top">
+                      <span class="ass-card__name">{prod.name}</span>
+                      <span class="ass-card__price">{prod.price} ₽/{prod.unit}</span>
+                    </div>
+                    <p class="ass-card__desc">{prod.description}</p>
+                    {recipes.length > 0 && (
+                      <div class="ass-card__recipes">
+                        <p class="ass-card__recipes-title">Подходит для</p>
+                        <div class="ass-card__tags">
+                          {recipes.map(r => (
+                            <a href={`/recipes/${r.id}`} class="ass-card__tag">{r.name}</a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <SiteFooter />
+</MainLayout>

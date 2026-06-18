@@ -1,0 +1,208 @@
+---
+type Props = {
+  apiBaseUrl: string;
+};
+
+const { apiBaseUrl } = Astro.props;
+---
+
+<section class="kitchen-shell" data-kitchen-root>
+  <div class="kitchen-toolbar">
+    <div>
+      <p class="kitchen-eyebrow">Рабочий экран</p>
+      <h1>Заказы на точке</h1>
+    </div>
+
+    <div class="kitchen-toolbar__controls">
+      <input type="password" placeholder="Код доступа" data-admin-token />
+      <select data-status-filter>
+        <option value="">Все статусы</option>
+        <option value="accepted">accepted</option>
+        <option value="preparing">preparing</option>
+        <option value="ready">ready</option>
+        <option value="cancelled">cancelled</option>
+      </select>
+      <button type="button" data-refresh-orders>Обновить</button>
+    </div>
+  </div>
+
+  <p class="message message--error" data-kitchen-error hidden></p>
+  <p class="kitchen-meta" data-kitchen-meta>Загрузка заказов...</p>
+
+  <div class="kitchen-grid" data-kitchen-orders></div>
+</section>
+
+<script type="module" define:vars={{ apiBaseUrl }}>
+  const root = document.querySelector("[data-kitchen-root]");
+
+  if (!root) {
+    throw new Error("Kitchen root not found");
+  }
+
+  const ordersContainer = root.querySelector("[data-kitchen-orders]");
+  const errorEl = root.querySelector("[data-kitchen-error]");
+  const metaEl = root.querySelector("[data-kitchen-meta]");
+  const tokenInput = root.querySelector("[data-admin-token]");
+  const filterSelect = root.querySelector("[data-status-filter]");
+  const refreshButton = root.querySelector("[data-refresh-orders]");
+  const storageKey = "ovoshi-admin-token";
+
+  tokenInput.value = localStorage.getItem(storageKey) || "";
+
+  const setError = (message) => {
+    errorEl.textContent = message;
+    errorEl.hidden = !message;
+  };
+
+  const formatTime = (value) =>
+    new Date(value).toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  const getHeaders = () => {
+    const headers = {};
+    const token = tokenInput.value.trim();
+
+    if (token) {
+      headers["x-admin-token"] = token;
+      localStorage.setItem(storageKey, token);
+    } else {
+      localStorage.removeItem(storageKey);
+    }
+
+    return headers;
+  };
+
+  const renderOrders = (orders) => {
+    metaEl.textContent = orders.length > 0 ? `Заказов в списке: ${orders.length}` : "Пока заказов нет.";
+
+    ordersContainer.innerHTML = orders
+      .map(
+        (order) => `
+          <article class="kitchen-card">
+            <div class="kitchen-card__top">
+              <div>
+                <span class="kitchen-card__badge">${order.status}</span>
+                <h2>${order.orderNumber}</h2>
+              </div>
+              <strong>${order.totalAmount} ₽</strong>
+            </div>
+
+            <div class="kitchen-card__meta">
+              <span>${order.customerName}</span>
+              <span>${order.customerPhone}</span>
+              <span>Готовность ${formatTime(order.pickupSlotAt)}</span>
+            </div>
+
+            <div class="kitchen-card__items">
+              ${order.items
+                .map(
+                  (item) => `
+                    <div class="kitchen-line">
+                      <div>
+                        <strong>${item.name}</strong>
+                        <span>${item.qty} шт.${item.selectedOptions.length ? ` · ${item.selectedOptions.join(", ")}` : ""}</span>
+                      </div>
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+
+            <div class="kitchen-card__actions">
+              ${["accepted", "preparing", "ready", "cancelled"]
+                .map(
+                  (status) => `
+                    <button
+                      type="button"
+                      class="status-chip${status === order.status ? " is-active" : ""}"
+                      data-order-id="${order.id}"
+                      data-next-status="${status}"
+                    >
+                      ${status}
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  };
+
+  const loadOrders = async () => {
+    setError("");
+    metaEl.textContent = "Обновляем список...";
+
+    try {
+      const search = filterSelect.value ? `?status=${encodeURIComponent(filterSelect.value)}` : "";
+      const response = await fetch(`${apiBaseUrl}/api/admin/orders${search}`, {
+        headers: getHeaders()
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.message ?? "Не удалось загрузить заказы.");
+      }
+
+      const orders = await response.json();
+      renderOrders(orders);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Ошибка загрузки заказов.");
+      ordersContainer.innerHTML = "";
+      metaEl.textContent = "Список не загружен.";
+    }
+  };
+
+  root.addEventListener("click", async (event) => {
+    const target = event.target;
+
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+
+    if (target.hasAttribute("data-refresh-orders")) {
+      await loadOrders();
+      return;
+    }
+
+    const orderId = target.getAttribute("data-order-id");
+    const status = target.getAttribute("data-next-status");
+
+    if (!orderId || !status) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`${apiBaseUrl}/api/admin/orders/${orderId}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          ...getHeaders()
+        },
+        body: JSON.stringify({ status })
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.message ?? "Не удалось обновить статус.");
+      }
+
+      await loadOrders();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Ошибка обновления статуса.");
+    }
+  });
+
+  filterSelect.addEventListener("change", () => {
+    void loadOrders();
+  });
+
+  tokenInput.addEventListener("change", () => {
+    void loadOrders();
+  });
+
+  void loadOrders();
+</script>

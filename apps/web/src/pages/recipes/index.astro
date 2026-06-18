@@ -1,0 +1,94 @@
+---
+import { recipes } from "@ovoshi/shared";
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+
+const diffColors = { легко: "var(--green)", средне: "var(--gold)", сложно: "var(--brown)" };
+---
+
+<MainLayout title="Все рецепты — каталог из 2000+ блюд" description="Большой каталог рецептов из овощей. Поиск, фильтр по категории, сложности и времени приготовления.">
+  <SiteHeader />
+
+  <section class="page-hero" style="min-height:30vh">
+    <div class="page-hero__content">
+      <h1>Все рецепты</h1>
+      <p>{recipes.length} блюд из овощей</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__inner">
+      <div class="filter-bar" data-filter-bar>
+        <input type="search" class="filter-bar__search" data-search placeholder="Поиск по названию..." />
+        <select class="filter-bar__select" data-filter-cat>
+          <option value="">Все категории</option>
+          <option value="суп">Супы</option>
+          <option value="салат">Салаты</option>
+          <option value="горячее">Горячее</option>
+        </select>
+        <select class="filter-bar__select" data-filter-diff>
+          <option value="">Любая сложность</option>
+          <option value="легко">Легко</option>
+          <option value="средне">Средне</option>
+          <option value="сложно">Сложно</option>
+        </select>
+        <span class="filter-bar__count" data-count>Найдено: {recipes.length}</span>
+      </div>
+
+      <div class="recipes-compact" data-recipes-list>
+        {recipes.map((r, i) => (
+          <a href={`/recipes/${r.id}`} class="recipe-compact"
+            data-category={r.category}
+            data-difficulty={r.difficulty}
+            data-name={r.name.toLowerCase()}
+            data-index={i}
+          >
+            <span class="recipe-compact__visual" style={`background:linear-gradient(135deg,hsl(${(i * 47) % 360},40%,35%),hsl(${(i * 47 + 60) % 360},35%,50%))`}></span>
+            <div class="recipe-compact__body">
+              <span class="recipe-compact__name">{r.name}</span>
+              <div class="recipe-compact__tags">
+                <span class="recipe-compact__tag recipe-compact__tag--cat">{r.category}</span>
+                <span class="recipe-compact__tag" style={`color:${diffColors[r.difficulty]}`}>{r.difficulty}</span>
+                <span class="recipe-compact__tag">{r.prepTime + r.cookTime} мин</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</MainLayout>
+
+<script>
+  const search = document.querySelector("[data-search]");
+  const catFilter = document.querySelector("[data-filter-cat]");
+  const diffFilter = document.querySelector("[data-filter-diff]");
+  const countEl = document.querySelector("[data-count]");
+  const items = document.querySelectorAll("[data-recipes-list] > .recipe-compact");
+
+  const filter = () => {
+    const q = search.value.toLowerCase().trim();
+    const cat = catFilter.value;
+    const diff = diffFilter.value;
+    let visible = 0;
+
+    items.forEach((el) => {
+      const name = el.getAttribute("data-name");
+      const matchSearch = !q || name.includes(q);
+      const matchCat = !cat || el.getAttribute("data-category") === cat;
+      const matchDiff = !diff || el.getAttribute("data-difficulty") === diff;
+      const show = matchSearch && matchCat && matchDiff;
+      el.hidden = !show;
+      if (show) visible++;
+    });
+
+    countEl.textContent = `Найдено: ${visible}`;
+  };
+
+  search.addEventListener("input", filter);
+  catFilter.addEventListener("change", filter);
+  diffFilter.addEventListener("change", filter);
+</script>

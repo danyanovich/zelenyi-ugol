@@ -1,0 +1,139 @@
+---
+import { recipes, vegetables, formatAmount } from "@ovoshi/shared";
+import MainLayout from "@/layouts/MainLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+---
+
+<MainLayout title="Список покупок" description="Соберите ингредиенты из нескольких рецептов в один список покупок.">
+  <SiteHeader />
+
+  <section class="page-hero" style="min-height:30vh">
+    <div class="page-hero__content">
+      <h1>Список покупок</h1>
+      <p>Собирайте ингредиенты из рецептов в один список</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__inner">
+      <div data-shopping-root>
+        <p class="section__subtitle" style="margin:0 0 20px;text-align:left" data-status>Загрузка...</p>
+        <div id="shopping-list"></div>
+        <div style="text-align:center;margin-top:24px;display:none" data-clear-wrap>
+          <button class="btn btn--outline" style="border-color:var(--border);color:var(--text-muted)" data-clear-all>Очистить список</button>
+        </div>
+        <div style="text-align:center;margin-top:60px" data-empty>
+          <p style="color:var(--text-muted)">Список пуст. Добавьте рецепты на их страницах через кнопку «В список покупок».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</MainLayout>
+
+<script define:vars={{ recipes, vegetables }}>
+  const STORAGE_KEY = "ovoshi-shopping-list";
+  const vegMap = new Map(vegetables.map(v => [v.id, v]));
+  const root = document.querySelector("[data-shopping-root]");
+  const statusEl = root.querySelector("[data-status]");
+  const listEl = root.querySelector("#shopping-list");
+  const emptyEl = root.querySelector("[data-empty]");
+  const clearWrap = root.querySelector("[data-clear-wrap]");
+  const vegPrices = Object.fromEntries(vegetables.map(v => [v.id, v.price]));
+  const recipeMap = Object.fromEntries(recipes.map(r => [r.id, r]));
+
+  const formatG = (g) => {
+    if (g >= 1000) return `${(g / 1000).toFixed(1)} кг`;
+    return `${Math.round(g)} г`;
+  };
+
+  const loadList = () => {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    } catch { return []; }
+  };
+
+  const saveList = (ids) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    render();
+  };
+
+  const render = () => {
+    const ids = loadList();
+    const recipesData = ids.map(id => recipeMap[id]).filter(Boolean);
+
+    if (recipesData.length === 0) {
+      statusEl.textContent = "Список пуст";
+      clearWrap.style.display = "none";
+      emptyEl.hidden = false;
+      listEl.innerHTML = "";
+      return;
+    }
+
+    emptyEl.hidden = true;
+    clearWrap.style.display = "block";
+    statusEl.textContent = `${recipesData.length} рецепт(а/ов) · ${ids.length}`;
+
+    const totals = {};
+    recipesData.forEach(r => {
+      r.ingredients.forEach(ing => {
+        const amount = ing.amount * r.defaultPortions;
+        totals[ing.vegetableId] = (totals[ing.vegetableId] || 0) + amount;
+      });
+    });
+
+    let totalCost = 0;
+    const sortedVeg = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+
+    listEl.innerHTML = `
+      <div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px">
+        ${recipesData.map(r => `
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--cream-dark);font-size:0.85rem">
+            <a href="/recipes/${r.id}" style="color:var(--green);font-weight:500">${r.name}</a>
+            <button data-remove="${r.id}" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:1rem;line-height:1">&times;</button>
+          </span>
+        `).join("")}
+      </div>
+      <div class="calc-list">
+        ${sortedVeg.map(([vegId, amount]) => {
+          const veg = vegMap.get(vegId);
+          const cost = veg ? (veg.price * amount / 1000) : 0;
+          totalCost += cost;
+          return `
+            <div class="calc-row">
+              <span class="calc-row__name">
+                <span class="calc-row__color" style="background:${veg?.color || '#ccc'}"></span>
+                ${veg?.name || vegId}
+              </span>
+              <span class="calc-row__amount">${formatG(amount)}</span>
+              <span class="calc-row__price">${cost.toFixed(1)} ₽</span>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <div class="calc-total">
+        <span>Общая сумма</span>
+        <span class="calc-total__value">${totalCost.toFixed(1)} ₽</span>
+      </div>
+    `;
+
+    listEl.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-remove");
+        const current = loadList().filter(i => i !== id);
+        saveList(current);
+      });
+    });
+  };
+
+  root.querySelector("[data-clear-all]")?.addEventListener("click", () => {
+    if (confirm("Очистить весь список покупок?")) {
+      saveList([]);
+    }
+  });
+
+  render();
+</script>

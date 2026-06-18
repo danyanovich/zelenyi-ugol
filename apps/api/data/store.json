@@ -1,0 +1,51 @@
+{
+  "customers": [
+    {
+      "id": "cus_er468ovz",
+      "phoneE164": "+79991234567",
+      "name": "Иван",
+      "createdAt": "2026-04-11T16:11:36.101Z",
+      "updatedAt": "2026-04-11T16:11:36.102Z",
+      "lastOrderAt": "2026-04-11T16:11:36.102Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_jr0v9l46",
+      "orderNumber": "A-181",
+      "customerId": "cus_er468ovz",
+      "status": "accepted",
+      "source": "web",
+      "totalAmount": 330,
+      "currency": "RUB",
+      "pickupType": "timeslot",
+      "pickupSlotAt": "2026-04-11T16:30:00.000Z",
+      "estimatedReadyAt": "2026-04-11T16:30:00.000Z",
+      "idempotencyKey": "persist-001",
+      "createdAt": "2026-04-11T16:11:36.102Z",
+      "updatedAt": "2026-04-11T16:11:36.102Z",
+      "items": [
+        {
+          "menuItemId": "item_chicken_classic",
+          "qty": 1,
+          "selectedOptions": [
+            "opt_cheese"
+          ]
+        }
+      ]
+    }
+  ],
+  "notificationJobs": [
+    {
+      "id": "job_03zllxc8",
+      "type": "telegram.order_created",
+      "orderId": "ord_jr0v9l46",
+      "status": "sent",
+      "attemptCount": 1,
+      "lastError": null,
+      "nextAttemptAt": "2026-04-11T16:11:36.102Z",
+      "createdAt": "2026-04-11T16:11:36.102Z",
+      "updatedAt": "2026-04-11T16:11:44.854Z"
+    }
+  ]
+}

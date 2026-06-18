@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout — ГИС Локаций «Зелёный Угол»</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Вспомогательные стили для вкладок в сайдбаре */
+        .sidebar-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 4px;
+            border-radius: 8px;
+            margin: 10px 15px;
+            gap: 2px;
+        }
+        .sidebar-tab {
+            flex: 1;
+            padding: 8px 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            transition: all 0.2s;
+        }
+        .sidebar-tab.active {
+            background: white;
+            color: var(--primary-hover);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 15px 15px 15px;
+        }
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Стили для калькулятора P&L */
+        .calc-group {
+            margin-bottom: 12px;
+        }
+        .calc-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .calc-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            box-sizing: border-box;
+        }
+        .calc-result-box {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+        .calc-result-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .calc-result-row:last-child {
+            margin-bottom: 0;
+            border-top: 1px dashed #A7F3D0;
+            padding-top: 6px;
+            font-weight: 700;
+        }
+
+        /* Стили для интерактивных фильтров */
+        .filter-item {
+            margin-bottom: 14px;
+        }
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .filter-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="map-status" class="map-status">Загружаю карту...</div>
+    
+    <!-- Перекрестие в центре карты -->
+    <div class="crosshair"></div>
+
+    <div class="map-legend">
+        <h4>Легенда карты</h4>
+        <div class="legend-item">
+            <span class="legend-color" style="background: rgba(124, 58, 237, 0.45); border: 1px solid #7c3aed;"></span>
+            <span>Высотки (18+ этажей)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-color" style="background: rgba(59, 130, 246, 0.35); border: 1px solid #2563eb;"></span>
+            <span>Панельки (9-17 этажей)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-color" style="background: #fef08a; border: 2px solid #eab308; border-radius: 4px;"></span>
+            <span>Золотая зона (Идеально)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-color" style="background: #fecaca; border: 2px solid #ef4444; border-radius: 4px;"></span>
+            <span>Зона с риском (Рынок &lt; 1км)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon">🛒</span>
+            <span>Рынок / Ярмарка</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon" style="color: #ef4444; font-size: 14px;">🔴</span>
+            <span>Конкурент: Магнит</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon" style="color: #22c55e; font-size: 14px;">🟢</span>
+            <span>Конкурент: Пятёрочка</span>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-header" style="flex-direction: column; align-items: stretch; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="font-weight: 800; font-size: 1.25rem; margin: 0;">📊 Scout ГИС «Зелёный Угол»</h1>
+                <a href="shop.html" class="btn-primary" style="text-decoration: none; padding: 6px 12px; font-size: 0.8rem; background: #ea580c; box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);">В магазин 🥬</a>
+            </div>
+            <div style="display: flex; gap: 6px; margin-top: 5px;">
+                <a href="recommendations.html" class="btn-secondary" style="text-decoration: none; font-size: 0.75rem; padding: 6px 10px; flex: 1; text-align: center;">Аналитика Зон</a>
+                <a href="table.html" class="btn-secondary" style="text-decoration: none; font-size: 0.75rem; padding: 6px 10px; flex: 1; text-align: center;">Таблица точек</a>
+                <button id="toggle-3d" class="btn-secondary" style="font-size: 0.75rem; padding: 6px 10px;">3D</button>
+            </div>
+        </div>
+
+        <!-- Вкладки управления -->
+        <div class="sidebar-tabs">
+            <button class="sidebar-tab active" onclick="switchTab('tab-locations', this)">Точки</button>
+            <button class="sidebar-tab" onclick="switchTab('tab-filters', this)">Фильтры ГИС</button>
+            <button class="sidebar-tab" onclick="switchTab('tab-calc', this)">P&L Калькулятор</button>
+        </div>
+
+        <!-- Содержимое вкладки: Точки -->
+        <div class="tab-content active" id="tab-locations">
+            <button id="add-btn" class="btn-primary" style="width: 100%; margin-bottom: 12px;">+ Точка в центре прицела</button>
+            <div class="locations-list" id="locations-list" style="padding: 0;">
+                <!-- Сюда будут добавляться локации -->
+            </div>
+        </div>
+
+        <!-- Содержимое вкладки: Фильтры ГИС -->
+        <div class="tab-content" id="tab-filters">
+            <h3 style="font-size: 0.9rem; margin: 0 0 12px 0;">Фильтрация «Золотых зон»</h3>
+            
+            <div class="filter-item">
+                <label class="filter-label">
+                    <input type="checkbox" id="filter-hide-risks" class="filter-checkbox">
+                    Скрыть рискованные (рынок &lt; 1км)
+                </label>
+            </div>
+
+            <div class="filter-item">
+                <label class="filter-label">
+                    <input type="checkbox" id="filter-show-competitors" class="filter-checkbox" checked>
+                    Показывать Магнит / Пятёрочку
+                </label>
+            </div>
+
+            <div class="filter-item">
+                <label class="calc-label" for="filter-min-population">Мин. население в зоне: <span id="val-min-pop">3500</span> чел.</label>
+                <input type="range" id="filter-min-population" min="2000" max="15000" step="500" value="3500" style="width: 100%; accent-color: var(--primary);">
+            </div>
+        </div>
+
+        <!-- Содержимое вкладки: P&L Бизнес-Калькулятор -->
+        <div class="tab-content" id="tab-calc">
+            <h3 style="font-size: 0.9rem; margin: 0 0 4px 0;">Калькулятор прибыльности</h3>
+            <p style="color: var(--text-muted); font-size: 0.72rem; margin: 0 0 12px 0;">Выберите зону на карте или сохраненную точку, чтобы автоматически подставить параметры плотности.</p>
+            
+            <div class="calc-group">
+                <label class="calc-label" for="calc-population">Население в радиусе 350м</label>
+                <input type="number" id="calc-population" class="calc-input" value="3500">
+            </div>
+
+            <div class="calc-group">
+                <label class="calc-label" for="calc-rent">Месячная аренда помещения (₽)</label>
+                <input type="number" id="calc-rent" class="calc-input" value="100000">
+            </div>
+
+            <div class="calc-group">
+                <label class="calc-label" for="calc-area">Площадь помещения (м²)</label>
+                <input type="number" id="calc-area" class="calc-input" value="50">
+            </div>
+
+            <div class="calc-group">
+                <label class="calc-label" for="calc-ticket">Средний чек овощей/фруктов (₽)</label>
+                <input type="number" id="calc-ticket" class="calc-input" value="650">
+            </div>
+
+            <div class="calc-group">
+                <label class="calc-label" for="calc-margin">Торговая наценка (%)</label>
+                <input type="number" id="calc-margin" class="calc-input" value="45">
+            </div>
+
+            <div class="calc-result-box">
+                <div class="calc-result-row">
+                    <span>Покупателей в день:</span>
+                    <span id="res-daily-customers" style="font-weight: 600;">140 чел.</span>
+                </div>
+                <div class="calc-result-row">
+                    <span>Месячная выручка:</span>
+                    <span id="res-monthly-revenue" style="font-weight: 600;">2 730 000 ₽</span>
+                </div>
+                <div class="calc-result-row">
+                    <span>Операционные расходы:</span>
+                    <span id="res-monthly-expenses" style="font-weight: 600;">380 000 ₽</span>
+                </div>
+                <div class="calc-result-row">
+                    <span>Оценочная прибыль:</span>
+                    <span id="res-monthly-profit" style="color: #10B981; font-weight: 700;">+466 500 ₽ / мес</span>
+                </div>
+                <div class="calc-result-row">
+                    <span>Срок окупаемости:</span>
+                    <span id="res-payback" style="color: #EA580C; font-weight: 700;">~4 месяца</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления точки -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <h2>Детали локации</h2>
+            <input type="text" id="loc-name" placeholder="Название или Адрес">
+            <input type="number" id="loc-area" placeholder="Площадь (м²)">
+            <input type="number" id="loc-price" placeholder="Аренда (₽/мес)">
+            <textarea id="loc-notes" placeholder="Плюсы и минусы, трафик..."></textarea>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-secondary">Отмена</button>
+                <button id="modal-save" class="btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Наш основной скрипт-модуль -->
+    <script type="module" src="/app.js"></script>
+    <script>
+        // Простой глобальный переключатель вкладок
+        window.switchTab = function(tabId, buttonEl) {
+            document.querySelectorAll('.sidebar-tab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            buttonEl.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

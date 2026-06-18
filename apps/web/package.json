@@ -1,0 +1,19 @@
+{
+  "name": "@ovoshi/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sh -c 'astro dev --host 0.0.0.0 --port ${PORT:-4321}'",
+    "build": "astro build",
+    "preview": "sh -c 'astro preview --host 0.0.0.0 --port ${PORT:-4321}'",
+    "check": "astro build"
+  },
+  "dependencies": {
+    "@ovoshi/shared": "0.1.0",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

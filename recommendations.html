@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Аналитика Золотых Зон</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px; background: #f3f4f6; font-family: 'Inter', sans-serif; color: #1f2937; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; }
+    .page-header h1 { margin: 0 0 6px; font-size: 2rem; font-weight: 700; }
+    .back-link { background: white; border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 8px; text-decoration: none; color: #374151; font-weight: 500; }
+    .summary-bar { display: flex; gap: 16px; margin-bottom: 28px; }
+    .summary-item { flex: 1; background: white; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card { background: white; border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card.warning { border: 2px solid #ef4444; background: #fff5f5; }
+    .zone-badge { display: inline-block; background: #fef9c3; color: #92400e; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+    .zone-badge.warning { background: #fecaca; color: #991b1b; }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 12px; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stat { display: flex; align-items: center; gap: 6px; background: #f9fafb; border: 1px solid #e5e7eb; padding: 7px 12px; border-radius: 8px; font-size: 0.88rem; }
+    .address-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 15px 0; }
+    .address-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 11px 14px; font-size: 0.9rem; background: white; }
+    .checklist-block { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 0.88rem; }
+    .check-row.ok::before { content: '✅'; }
+    .check-row.warn::before { content: '⚠️'; }
+    .sun-tip { background: #fff7ed; border-left: 3px solid #f97316; padding: 10px 14px; margin-top: 12px; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="page-header">
+  <div><h1>🗺️ Золотые Зоны Краснодара</h1><p>Автоматическая проверка на плотность и рынки</p></div>
+  <a href="index.html" class="back-link">← Карта</a>
+</div>
+
+<div class="summary-bar">
+  <div class="summary-item">Всего зон: 86</div>
+  <div class="summary-item">Без рынков рядом: 54</div>
+<div class="summary-item" style="color: #dc2626;">С риском (рынок &lt; 1км): 32</div>
+</div>
+<div class="card">
+  <span class="zone-badge">Зона #1 (Идеально)</span>
+  <h2 class="card-title">улица им. Героя Яцкова И.В. / Домбайская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~21 353 чел.</div>
+    <div class="stat">🏗️ Высоток: 23 | Панелек: 0</div>
+    <div class="stat">🥕 До рынка: 2471м (fruit & vege market)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица им. Героя Яцкова И.В., 1/10</strong><br>25 эт.</div><div class="address-card"><strong>Домбайская улица, 61</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Николая Шевелёва, 3</strong><br>24 эт.</div><div class="address-card"><strong>Домбайская улица, 55</strong><br>24 эт.</div><div class="address-card"><strong>Домбайская улица, 55 к1</strong><br>24 эт.</div><div class="address-card"><strong>улица Героя Георгия Бочарникова, 4</strong><br>24 эт.</div><div class="address-card"><strong>улица Героя Георгия Бочарникова, 1</strong><br>24 эт.</div><div class="address-card"><strong>Боспорская улица, 6</strong><br>24 эт.</div><div class="address-card"><strong>Домбайская улица, 57</strong><br>24 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 9 к2</strong><br>24 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2471м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #2 (Идеально)</span>
+  <h2 class="card-title">улица 40 лет Победы / улица Героев-Разведчиков</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~14 473 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 20</div>
+    <div class="stat">🥕 До рынка: 1204м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица 40 лет Победы, 133</strong><br>22 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 184 к2</strong><br>22 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 186 к2</strong><br>22 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 22</strong><br>21 эт.</div><div class="address-card"><strong>улица Героя Владислава Посадского, 47</strong><br>19 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 135</strong><br>17 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 137</strong><br>17 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 139</strong><br>17 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 141</strong><br>17 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 143</strong><br>17 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1204м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #3 (Идеально)</span>
+  <h2 class="card-title">Восточно-Кругликовская улица / Домбайская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~12 923 чел.</div>
+    <div class="stat">🏗️ Высоток: 4 | Панелек: 22</div>
+    <div class="stat">🥕 До рынка: 1635м (fruit & vege market)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Домбайская улица, 10/2</strong><br>19 эт.</div><div class="address-card"><strong>Домбайская улица, 12</strong><br>18 эт.</div><div class="address-card"><strong>Домбайская улица, 10/1 к2</strong><br>18 эт.</div><div class="address-card"><strong>Домбайская улица, 10/1 к1</strong><br>18 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 4</strong><br>16 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 2</strong><br>16 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 8</strong><br>16 эт.</div><div class="address-card"><strong>Домбайская улица, 6/1</strong><br>16 эт.</div><div class="address-card"><strong>Домбайская улица, 6</strong><br>16 эт.</div><div class="address-card"><strong>Домбайская улица, 6/2</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1635м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #4 (Идеально)</span>
+  <h2 class="card-title">Дальняя улица / улица Монтажников</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~9 308 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 1459м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Дальняя улица, 8 к2</strong><br>25 эт.</div><div class="address-card"><strong>Гаражная улица, 87 к1</strong><br>24 эт.</div><div class="address-card"><strong>Дальняя улица, 4/2 к3</strong><br>20 эт.</div><div class="address-card"><strong>Дальняя улица, 9 к1</strong><br>19 эт.</div><div class="address-card"><strong>Дальняя улица, 9 к2</strong><br>19 эт.</div><div class="address-card"><strong>Дальняя улица, 4/2 к2</strong><br>19 эт.</div><div class="address-card"><strong>Дальняя улица, 4/2 к1</strong><br>19 эт.</div><div class="address-card"><strong>Дальняя улица, 39/2</strong><br>17 эт.</div><div class="address-card"><strong>Дальняя улица, 39/3</strong><br>17 эт.</div><div class="address-card"><strong>Дальний проезд, 3</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1459м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #5 (Идеально)</span>
+  <h2 class="card-title">улица 70 лет Октября / Платановый бульвар</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~11 448 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 27</div>
+    <div class="stat">🥕 До рынка: 1005м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Платановый бульвар, 4</strong><br>17 эт.</div><div class="address-card"><strong>Платановый бульвар, 2</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 9</strong><br>12 эт.</div><div class="address-card"><strong>проспект Чекистов, 7/2</strong><br>12 эт.</div><div class="address-card"><strong>проспект Чекистов, 7/1</strong><br>12 эт.</div><div class="address-card"><strong>улица Бульварное Кольцо, 4</strong><br>12 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 20/2</strong><br>12 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 20/1</strong><br>12 эт.</div><div class="address-card"><strong>улица Бульварное Кольцо, 14</strong><br>12 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 14</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1005м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #6 (Идеально)</span>
+  <h2 class="card-title">Московская улица / Тополиная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~12 268 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 17</div>
+    <div class="stat">🥕 До рынка: 1608м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Тополиная улица, 40/1</strong><br>19 эт.</div><div class="address-card"><strong>Тополиная улица, 40/1 к1</strong><br>19 эт.</div><div class="address-card"><strong>Тополиная улица, 40/1 к2</strong><br>19 эт.</div><div class="address-card"><strong>Московская улица, 125 к1</strong><br>18 эт.</div><div class="address-card"><strong>Московская улица, 125 к2</strong><br>18 эт.</div><div class="address-card"><strong>Московская улица, 131 к1</strong><br>17 эт.</div><div class="address-card"><strong>Московская улица, 131 к2</strong><br>17 эт.</div><div class="address-card"><strong>Московская улица, 131 к3</strong><br>17 эт.</div><div class="address-card"><strong>улица Петра Метальникова, 3/1 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица Петра Метальникова, 3/1 к1</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1608м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #7 (Идеально)</span>
+  <h2 class="card-title">Ставропольская улица / улица Селезнёва</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 663 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 15</div>
+    <div class="stat">🥕 До рынка: 1341м (Anime Banzai)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Кубанская улица, 45/1</strong><br>25 эт.</div><div class="address-card"><strong>Ставропольская улица, 336/6</strong><br>24 эт.</div><div class="address-card"><strong>Кубанская улица, 58</strong><br>23 эт.</div><div class="address-card"><strong>Кубанская улица, 52</strong><br>20 эт.</div><div class="address-card"><strong>Кубанская улица, 54</strong><br>20 эт.</div><div class="address-card"><strong>Ставропольская улица, 207/1</strong><br>17 эт.</div><div class="address-card"><strong>Ставропольская улица, 223</strong><br>12 эт.</div><div class="address-card"><strong>улица Селезнёва, 210</strong><br>12 эт.</div><div class="address-card"><strong>улица Селезнёва, 246</strong><br>10 эт.</div><div class="address-card"><strong>улица Селезнёва, 242 литГ</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1341м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #8 (Идеально)</span>
+  <h2 class="card-title">Старокубанская улица / Сормовская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 530 чел.</div>
+    <div class="stat">🏗️ Высоток: 8 | Панелек: 9</div>
+    <div class="stat">🥕 До рынка: 1342м (Anime Banzai)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Старокубанская улица, 137/1</strong><br>23 эт.</div><div class="address-card"><strong>Старокубанская улица, 137/1 к1</strong><br>23 эт.</div><div class="address-card"><strong>Старокубанская улица, 139/1</strong><br>23 эт.</div><div class="address-card"><strong>Сормовская улица, 1/6</strong><br>22 эт.</div><div class="address-card"><strong>Старокубанская улица, 122/7</strong><br>18 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1342м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #9 (Идеально)</span>
+  <h2 class="card-title">улица имени Героя Пешкова / Степная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~9 068 чел.</div>
+    <div class="stat">🏗️ Высоток: 12 | Панелек: 1</div>
+    <div class="stat">🥕 До рынка: 3637м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица имени Героя Пешкова, 14 к3</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Пешкова, 14 к4</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Пешкова, 14</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Пешкова, 14 к5</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Пешкова, 14 к2</strong><br>24 эт.</div><div class="address-card"><strong>улица имени Героя Пешкова, 14 к1</strong><br>24 эт.</div><div class="address-card"><strong>Степная улица, 1/1</strong><br>20 эт.</div><div class="address-card"><strong>Степная улица, 1/1 к4</strong><br>20 эт.</div><div class="address-card"><strong>Питерская улица, 40 к2</strong><br>19 эт.</div><div class="address-card"><strong>Степная улица, 1/1 к3</strong><br>18 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (3637м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #10 (Идеально)</span>
+  <h2 class="card-title">Промышленная улица / Садовая улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 440 чел.</div>
+    <div class="stat">🏗️ Высоток: 4 | Панелек: 15</div>
+    <div class="stat">🥕 До рынка: 2524м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Садовая улица, 161/2 к1</strong><br>25 эт.</div><div class="address-card"><strong>улица Леваневского, 187</strong><br>23 эт.</div><div class="address-card"><strong>Садовая улица, 159 к1</strong><br>19 эт.</div><div class="address-card"><strong>Садовая улица, 159</strong><br>19 эт.</div><div class="address-card"><strong>Промышленная улица, 19/1</strong><br>16 эт.</div><div class="address-card"><strong>Промышленная улица, 19</strong><br>16 эт.</div><div class="address-card"><strong>Промышленная улица, 19/2</strong><br>16 эт.</div><div class="address-card"><strong>Промышленная улица, 21/1</strong><br>9 эт.</div><div class="address-card"><strong>Промышленная улица, 21/9</strong><br>9 эт.</div><div class="address-card"><strong>Промышленная улица, 21/5</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2524м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #11 (Идеально)</span>
+  <h2 class="card-title">Командорская улица / Адмиралтейский бульвар</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~12 028 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 9</div>
+    <div class="stat">🥕 До рынка: 2955м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Адмиралтейский бульвар, 3 к2</strong><br>24 эт.</div><div class="address-card"><strong>Командорская улица, 6</strong><br>19 эт.</div><div class="address-card"><strong>улица им. Адмирала Серебрякова, 3 к1</strong><br>19 эт.</div><div class="address-card"><strong>Адмиралтейский бульвар, 3 к3</strong><br>19 эт.</div><div class="address-card"><strong>улица им. Адмирала Серебрякова, 3 к3</strong><br>19 эт.</div><div class="address-card"><strong>Адмиралтейский бульвар, 3</strong><br>19 эт.</div><div class="address-card"><strong>Адмиралтейский бульвар, 1</strong><br>18 эт.</div><div class="address-card"><strong>Адмиралтейский бульвар, 3 к1</strong><br>17 эт.</div><div class="address-card"><strong>Командорская улица, 6 к2</strong><br>16 эт.</div><div class="address-card"><strong>Командорская улица, 6 к1</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2955м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #12 (Идеально)</span>
+  <h2 class="card-title">Совхозная улица / улица Атарбекова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 520 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 8</div>
+    <div class="stat">🥕 До рынка: 2598м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Совхозная улица, 1 к5</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1к4</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1 к6</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1 к7</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1 к3</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1 к1</strong><br>25 эт.</div><div class="address-card"><strong>Совхозная улица, 1 к2</strong><br>25 эт.</div><div class="address-card"><strong>улица Атарбекова, 5/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Атарбекова, 1/2</strong><br>16 эт.</div><div class="address-card"><strong>улица Новицкого, 2/5</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2598м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #13 (Идеально)</span>
+  <h2 class="card-title">улица Кубанская Набережная / Комсомольская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 228 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 16</div>
+    <div class="stat">🥕 До рынка: 1434м (Кровельный Центр)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Кубанская Набережная, 31/1</strong><br>22 эт.</div><div class="address-card"><strong>улица Кубанская Набережная, 37/12</strong><br>22 эт.</div><div class="address-card"><strong>улица Кубанская Набережная, 64</strong><br>19 эт.</div><div class="address-card"><strong>улица Кубанская Набережная, 19</strong><br>16 эт.</div><div class="address-card"><strong>улица Кубанская Набережная, 23/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Кубанская Набережная, 33</strong><br>16 эт.</div><div class="address-card"><strong>Комсомольская улица, 15</strong><br>16 эт.</div><div class="address-card"><strong>Комсомольская улица, 4</strong><br>16 эт.</div><div class="address-card"><strong>Комсомольская улица, 6</strong><br>16 эт.</div><div class="address-card"><strong>Комсомольская улица, 8</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1434м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #14 (Идеально)</span>
+  <h2 class="card-title">улица Марины Цветаевой / улица им. Марины Цветаевой</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 000 чел.</div>
+    <div class="stat">🏗️ Высоток: 4 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 5967м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Марины Цветаевой, 17 к2</strong><br>19 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 17 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 2</strong><br>18 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 3А</strong><br>18 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 15</strong><br>16 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 13</strong><br>16 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 3 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 7</strong><br>16 эт.</div><div class="address-card"><strong>улица Марины Цветаевой, 3 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица им. Марины Цветаевой, 7 к1</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (5967м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #15 (Идеально)</span>
+  <h2 class="card-title">Заполярная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~14 525 чел.</div>
+    <div class="stat">🏗️ Высоток: 4 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 4336м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Заполярная улица, 39 к8</strong><br>24 эт.</div><div class="address-card"><strong>Заполярная улица, 39 к9</strong><br>24 эт.</div><div class="address-card"><strong>Заполярная улица, 39 к4</strong><br>18 эт.</div><div class="address-card"><strong>Заполярная улица, 39 к5</strong><br>18 эт.</div><div class="address-card"><strong>Заполярная улица, 37 к1</strong><br>16 эт.</div><div class="address-card"><strong>Заполярная улица, 39 к1</strong><br>16 эт.</div><div class="address-card"><strong>Заполярная улица, 37 к4</strong><br>16 эт.</div><div class="address-card"><strong>Заполярная улица, 37 к3</strong><br>16 эт.</div><div class="address-card"><strong>Заполярная улица, 37 к5</strong><br>16 эт.</div><div class="address-card"><strong>Заполярная улица, 37 к2</strong><br>14 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4336м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #16 (Идеально)</span>
+  <h2 class="card-title">Конгрессная улица / улица Западный обход</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 610 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 16</div>
+    <div class="stat">🥕 До рынка: 4240м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Конгрессная улица, 43 к1</strong><br>23 эт.</div><div class="address-card"><strong>Конгрессная улица, 43</strong><br>23 эт.</div><div class="address-card"><strong>Конгрессная улица, 41 к1</strong><br>22 эт.</div><div class="address-card"><strong>улица Западный обход, 3 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица им. Героя Дангиреева, 4 к1</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Героя Дангиреева, 2 к2</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4240м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #17 (Идеально)</span>
+  <h2 class="card-title">улица Селезнёва / Новороссийская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~16 405 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 7</div>
+    <div class="stat">🥕 До рынка: 1078м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Новороссийская улица, 100/1</strong><br>24 эт.</div><div class="address-card"><strong>Новороссийская улица, 90/2 к2</strong><br>24 эт.</div><div class="address-card"><strong>Новороссийская улица, 90/2 к1</strong><br>24 эт.</div><div class="address-card"><strong>улица Селезнёва, 4/9</strong><br>16 эт.</div><div class="address-card"><strong>улица Селезнёва, 4/13 лит2</strong><br>16 эт.</div><div class="address-card"><strong>улица Селезнёва, 4/13 лит1</strong><br>16 эт.</div><div class="address-card"><strong>улица Селезнёва, 2/3</strong><br>16 эт.</div><div class="address-card"><strong>улица Селезнёва, 4Б</strong><br>11 эт.</div><div class="address-card"><strong>Новороссийская улица, 102/7</strong><br>10 эт.</div><div class="address-card"><strong>улица Селезнёва, 4/10</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1078м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #18 (Идеально)</span>
+  <h2 class="card-title">улица Яна Полуяна / улица Атарбекова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 065 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 20</div>
+    <div class="stat">🥕 До рынка: 1959м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Казбекская улица, 16</strong><br>17 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 51/1</strong><br>17 эт.</div><div class="address-card"><strong>улица Архитектора Ишунина, 3</strong><br>15 эт.</div><div class="address-card"><strong>Казбекская улица, 12</strong><br>14 эт.</div><div class="address-card"><strong>Казбекская улица, 14</strong><br>14 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 32</strong><br>9 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 24</strong><br>9 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 18</strong><br>9 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 26</strong><br>9 эт.</div><div class="address-card"><strong>улица Яна Полуяна, 46</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1959м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #19 (Идеально)</span>
+  <h2 class="card-title">Уральская улица / улица 30-й Иркутской Дивизии</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~9 428 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 20</div>
+    <div class="stat">🥕 До рынка: 1114м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Сормовская улица, 185</strong><br>14 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 9/2</strong><br>12 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 9/1</strong><br>12 эт.</div><div class="address-card"><strong>Уральская улица, 188</strong><br>12 эт.</div><div class="address-card"><strong>Уральская улица, 186</strong><br>12 эт.</div><div class="address-card"><strong>Уральская улица, 170</strong><br>12 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 10/2</strong><br>9 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 14</strong><br>9 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 10/1</strong><br>9 эт.</div><div class="address-card"><strong>улица 30-й Иркутской Дивизии, 13</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1114м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #20 (Идеально)</span>
+  <h2 class="card-title">Садовая улица / Березанская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 855 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 6</div>
+    <div class="stat">🥕 До рынка: 2357м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Березанская улица, 88 лит3</strong><br>25 эт.</div><div class="address-card"><strong>Садовая улица, 161/1</strong><br>25 эт.</div><div class="address-card"><strong>Садовая улица, 161/2 к2</strong><br>25 эт.</div><div class="address-card"><strong>Березанская улица, 88 лит4</strong><br>25 эт.</div><div class="address-card"><strong>Фабричная улица, 4</strong><br>22 эт.</div><div class="address-card"><strong>Садовая улица, 159 к2</strong><br>19 эт.</div><div class="address-card"><strong>Садовая улица, 159 к1</strong><br>19 эт.</div><div class="address-card"><strong>Промышленная улица, 33</strong><br>17 эт.</div><div class="address-card"><strong>Березанская улица, 89</strong><br>17 эт.</div><div class="address-card"><strong>Фабричная улица, 10</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2357м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #21 (Идеально)</span>
+  <h2 class="card-title">Кожевенная улица / улица Калинина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 238 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 18</div>
+    <div class="stat">🥕 До рынка: 1251м (Кровельный Центр)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Кожевенная улица, 28</strong><br>24 эт.</div><div class="address-card"><strong>Кожевенная улица, 60</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 54/1</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 54/2</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 42</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 56</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 58</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 62</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 64</strong><br>16 эт.</div><div class="address-card"><strong>Кожевенная улица, 30</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1251м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #22 (Идеально)</span>
+  <h2 class="card-title">Черкасская улица / улица Генерала Трошева</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~11 690 чел.</div>
+    <div class="stat">🏗️ Высоток: 2 | Панелек: 16</div>
+    <div class="stat">🥕 До рынка: 2177м (Крытый рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица им. Героя Яцкова И.В., 13</strong><br>24 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 19 к3</strong><br>22 эт.</div><div class="address-card"><strong>Черкасская улица, 141</strong><br>16 эт.</div><div class="address-card"><strong>улица Генерала Трошева, 39</strong><br>16 эт.</div><div class="address-card"><strong>улица Генерала Трошева, 41</strong><br>16 эт.</div><div class="address-card"><strong>улица им. Героя Яцкова И.В., 20</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 133</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 131</strong><br>16 эт.</div><div class="address-card"><strong>улица Генерала Трошева, 37</strong><br>16 эт.</div><div class="address-card"><strong>улица Генерала Трошева, 43</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2177м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #23 (Идеально)</span>
+  <h2 class="card-title">улица имени Сергея Есенина / Московская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~10 005 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 19</div>
+    <div class="stat">🥕 До рынка: 1258м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Российская улица, 267 к4</strong><br>17 эт.</div><div class="address-card"><strong>улица имени Сергея Есенина, 110 к1</strong><br>17 эт.</div><div class="address-card"><strong>улица имени Сергея Есенина, 110 к2</strong><br>17 эт.</div><div class="address-card"><strong>Российская улица, 267 к5</strong><br>17 эт.</div><div class="address-card"><strong>улица Мусоргского, 26 к2</strong><br>12 эт.</div><div class="address-card"><strong>Российская улица, 267/3 к2</strong><br>11 эт.</div><div class="address-card"><strong>Российская улица, 267/3 к1</strong><br>11 эт.</div><div class="address-card"><strong>улица имени Сергея Есенина, 108/2</strong><br>10 эт.</div><div class="address-card"><strong>улица имени Сергея Есенина, 108 лит1</strong><br>10 эт.</div><div class="address-card"><strong>улица имени Сергея Есенина, 127/2</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1258м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #24 (Идеально)</span>
+  <h2 class="card-title">улица Валерия Гассия / Артезианская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~10 305 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 1089м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Артезианская улица, 2</strong><br>22 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 5</strong><br>22 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 3</strong><br>22 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 4</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 6/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 17</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 11</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 22</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 7</strong><br>16 эт.</div><div class="address-card"><strong>улица Валерия Гассия, 6А</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1089м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #25 (Идеально)</span>
+  <h2 class="card-title">Казбекская улица / проспект Константина Образцова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 053 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 17</div>
+    <div class="stat">🥕 До рынка: 1414м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Памяти Чернобыльцев, 1</strong><br>18 эт.</div><div class="address-card"><strong>проспект Константина Образцова, 27/1</strong><br>17 эт.</div><div class="address-card"><strong>проспект Константина Образцова, 25 к2</strong><br>17 эт.</div><div class="address-card"><strong>проспект Константина Образцова, 25 к1</strong><br>17 эт.</div><div class="address-card"><strong>улица Архитектора Ишунина, 7</strong><br>16 эт.</div><div class="address-card"><strong>Казбекская улица, 19</strong><br>16 эт.</div><div class="address-card"><strong>улица Архитектора Ишунина, 7/1 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица Архитектора Ишунина, 7/1 к1</strong><br>16 эт.</div><div class="address-card"><strong>Казбекская улица, 17</strong><br>16 эт.</div><div class="address-card"><strong>Казбекская улица, 11</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1414м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #26 (Идеально)</span>
+  <h2 class="card-title">Рождественская Набережная / проспект Чекистов</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 590 чел.</div>
+    <div class="stat">🏗️ Высоток: 2 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 1540м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Рождественская Набережная, 4</strong><br>21 эт.</div><div class="address-card"><strong>Рождественская Набережная, 2</strong><br>21 эт.</div><div class="address-card"><strong>проспект Чекистов, 8/4</strong><br>17 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 1/1</strong><br>16 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 1/2</strong><br>16 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 1</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 8/3</strong><br>15 эт.</div><div class="address-card"><strong>Рождественская Набережная, 7</strong><br>12 эт.</div><div class="address-card"><strong>Рождественская Набережная, 3</strong><br>12 эт.</div><div class="address-card"><strong>Рождественская Набережная, 11</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1540м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #27 (Идеально)</span>
+  <h2 class="card-title">Душистая улица / 3-я Целиноградская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 488 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 18</div>
+    <div class="stat">🥕 До рынка: 4366м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Душистая улица, 79 к2</strong><br>17 эт.</div><div class="address-card"><strong>Душистая улица, 77 к1</strong><br>17 эт.</div><div class="address-card"><strong>Душистая улица, 77</strong><br>17 эт.</div><div class="address-card"><strong>Душистая улица, 79 к1</strong><br>16 эт.</div><div class="address-card"><strong>Душистая улица, 54А</strong><br>16 эт.</div><div class="address-card"><strong>Душистая улица, 45</strong><br>14 эт.</div><div class="address-card"><strong>2-я Целиноградская улица, 11</strong><br>12 эт.</div><div class="address-card"><strong>2-я Целиноградская улица, 1</strong><br>12 эт.</div><div class="address-card"><strong>2-я Целиноградская улица, 3</strong><br>12 эт.</div><div class="address-card"><strong>3-я Целиноградская улица, 2</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4366м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #28 (Идеально)</span>
+  <h2 class="card-title">улица Западный Обход / улица имени генерала Корнилова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 568 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 5423м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Западный Обход, 45 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Западный Обход, 45 к4</strong><br>19 эт.</div><div class="address-card"><strong>улица Западный Обход, 45 к5</strong><br>19 эт.</div><div class="address-card"><strong>улица Западный Обход, 39/2 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица Западный Обход, 42 к1</strong><br>12 эт.</div><div class="address-card"><strong>улица Западный Обход, 42 к3</strong><br>12 эт.</div><div class="address-card"><strong>улица Западный Обход, 42 к4</strong><br>12 эт.</div><div class="address-card"><strong>улица Западный Обход, 42/3 к4</strong><br>12 эт.</div><div class="address-card"><strong>улица Западный Обход, 42 к2</strong><br>9 эт.</div><div class="address-card"><strong>улица Западный Обход, 42 к6</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (5423м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #29 (Идеально)</span>
+  <h2 class="card-title">улица Евгении Жигуленко / улица Петра Метальникова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~14 388 чел.</div>
+    <div class="stat">🏗️ Высоток: 6 | Панелек: 6</div>
+    <div class="stat">🥕 До рынка: 2307м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Петра Метальникова, 38</strong><br>24 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 7 лит3</strong><br>19 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 7</strong><br>19 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 7 лит2</strong><br>19 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 13 к2</strong><br>19 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 13 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 11 к1</strong><br>17 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 25 к2</strong><br>17 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 25 к1</strong><br>17 эт.</div><div class="address-card"><strong>улица Евгении Жигуленко, 25 к3</strong><br>17 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2307м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #30 (Идеально)</span>
+  <h2 class="card-title">улица имени Генерала Корнилова / улица имени Генерала Брусилова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~9 275 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 18</div>
+    <div class="stat">🥕 До рынка: 4876м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Западный Обход, 42/4 к1</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Корнилова, 10</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Корнилова, 10 к1</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Корнилова, 9 к3</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Корнилова, 9 к2</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Брусилова, 28 к3</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Брусилова, 28 к2</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Брусилова, 28 к1</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Брусилова, 28</strong><br>9 эт.</div><div class="address-card"><strong>улица имени Генерала Корнилова, 12 к1</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4876м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #31 (Идеально)</span>
+  <h2 class="card-title">Гаражная улица / Морская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 825 чел.</div>
+    <div class="stat">🏗️ Высоток: 6 | Панелек: 5</div>
+    <div class="stat">🥕 До рынка: 2142м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Гаражная улица, 79/1</strong><br>25 эт.</div><div class="address-card"><strong>улица Гаврилова, 27</strong><br>24 эт.</div><div class="address-card"><strong>Гаражная улица, 71</strong><br>19 эт.</div><div class="address-card"><strong>Морская улица, 43</strong><br>19 эт.</div><div class="address-card"><strong>Морская улица, 45</strong><br>19 эт.</div><div class="address-card"><strong>Гаражная улица, 71/1</strong><br>19 эт.</div><div class="address-card"><strong>Морская улица, 49</strong><br>16 эт.</div><div class="address-card"><strong>Морская улица, 47</strong><br>16 эт.</div><div class="address-card"><strong>Гаражная улица, 79</strong><br>16 эт.</div><div class="address-card"><strong>Гаражная улица, 81/2</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2142м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #32 (Идеально)</span>
+  <h2 class="card-title">улица Героя Владислава Посадского / улица Героев-Разведчиков</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 363 чел.</div>
+    <div class="stat">🏗️ Высоток: 6 | Панелек: 5</div>
+    <div class="stat">🥕 До рынка: 1044м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Героя Владислава Посадского, 17 к1</strong><br>22 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 11/5</strong><br>21 эт.</div><div class="address-card"><strong>улица Героя Владислава Посадского, 16/1</strong><br>21 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 11/4</strong><br>21 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 11/3</strong><br>21 эт.</div><div class="address-card"><strong>улица Героя Владислава Посадского, 28</strong><br>16 эт.</div><div class="address-card"><strong>улица Генерала Трошева, 11</strong><br>16 эт.</div><div class="address-card"><strong>улица Героя Владислава Посадского, 24</strong><br>16 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 9/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Героя Владислава Посадского, 22</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1044м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #33 (Идеально)</span>
+  <h2 class="card-title">улица Архитектора Петина / Казбекская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 028 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 10</div>
+    <div class="stat">🥕 До рынка: 2125м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Казбекская улица, 1</strong><br>22 эт.</div><div class="address-card"><strong>Казбекская улица, 3</strong><br>22 эт.</div><div class="address-card"><strong>Казбекская улица, 5</strong><br>22 эт.</div><div class="address-card"><strong>проспект Константина Образцова, 4/1</strong><br>17 эт.</div><div class="address-card"><strong>проспект Константина Образцова, 4/2</strong><br>17 эт.</div><div class="address-card"><strong>улица Ковалёва, 46</strong><br>16 эт.</div><div class="address-card"><strong>улица Ковалёва, 48</strong><br>16 эт.</div><div class="address-card"><strong>улица Архитектора Петина, 16</strong><br>16 эт.</div><div class="address-card"><strong>улица Архитектора Петина, 14</strong><br>15 эт.</div><div class="address-card"><strong>Совхозная улица, 20</strong><br>14 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2125м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #34 (Идеально)</span>
+  <h2 class="card-title">Солнечная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 995 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 16</div>
+    <div class="stat">🥕 До рынка: 1124м (Торговый комплекс "MONARAMA")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Солнечная улица, 55 к16</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к22</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к17</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к20</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к18</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к23</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к19</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к25</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к24</strong><br>9 эт.</div><div class="address-card"><strong>Солнечная улица, 55 к21</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1124м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #35 (Идеально)</span>
+  <h2 class="card-title"></h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 900 чел.</div>
+    <div class="stat">🏗️ Высоток: 8 | Панелек: 0</div>
+    <div class="stat">🥕 До рынка: 2815м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+</div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2815м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #36 (Идеально)</span>
+  <h2 class="card-title">улица Ивана Беличенко</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 630 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 15</div>
+    <div class="stat">🥕 До рынка: 6376м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Ивана Беличенко, 95</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 92 к4</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 92 к5</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 90</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 90 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 90 к3</strong><br>16 эт.</div><div class="address-card"><strong>улица Ивана Беличенко, 90 к1</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (6376м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #37 (Идеально)</span>
+  <h2 class="card-title">улица имени Владимира Жириновского</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 015 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 2204м (Сельскохозяйственный рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица имени Владимира Жириновского, 3 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к4</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к3</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к5</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 3 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 3 к3</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Владимира Жириновского, 1 к8</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2204м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #38 (Идеально)</span>
+  <h2 class="card-title">Кореновская улица / улица Александра Покрышкина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 423 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 2686м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Александра Покрышкина, 4/9</strong><br>17 эт.</div><div class="address-card"><strong>улица Александра Покрышкина, 4/5</strong><br>17 эт.</div><div class="address-card"><strong>улица Александра Покрышкина, 4/8</strong><br>17 эт.</div><div class="address-card"><strong>улица Александра Покрышкина, 4/10</strong><br>17 эт.</div><div class="address-card"><strong>Кореновская улица, 2 к1</strong><br>17 эт.</div><div class="address-card"><strong>Кореновская улица, 2 к4</strong><br>17 эт.</div><div class="address-card"><strong>Кореновская улица, 2 к2</strong><br>14 эт.</div><div class="address-card"><strong>Кореновская улица, 2 к3</strong><br>14 эт.</div><div class="address-card"><strong>Кореновская улица, 39</strong><br>9 эт.</div><div class="address-card"><strong>Кореновская улица, 41</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2686м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #39 (Идеально)</span>
+  <h2 class="card-title">улица имени Даниила Смоляна / улица Западный Обход</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 253 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 5971м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Западный Обход, 39/1 к7</strong><br>16 эт.</div><div class="address-card"><strong>улица Западный Обход, 39/1 к5</strong><br>16 эт.</div><div class="address-card"><strong>улица Западный Обход, 39/1 к3</strong><br>16 эт.</div><div class="address-card"><strong>улица Западный Обход, 39/1 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица Западный Обход, 39/1 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица имени Даниила Смоляна, 71 к2</strong><br>15 эт.</div><div class="address-card"><strong>улица имени Даниила Смоляна, 71</strong><br>15 эт.</div><div class="address-card"><strong>улица имени Даниила Смоляна, 71 к1</strong><br>15 эт.</div><div class="address-card"><strong>улица имени Даниила Смоляна, 71 к3</strong><br>14 эт.</div><div class="address-card"><strong>улица имени Даниила Смоляна, 65 к1</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (5971м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #40 (Идеально)</span>
+  <h2 class="card-title">улица Лётчика Позднякова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 880 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 14</div>
+    <div class="stat">🥕 До рынка: 4727м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Лётчика Позднякова, 2 к13</strong><br>16 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к12</strong><br>16 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к10</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к7</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к11</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к9</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к6</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к8</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2 к2</strong><br>9 эт.</div><div class="address-card"><strong>улица Лётчика Позднякова, 2</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4727м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #41 (Идеально)</span>
+  <h2 class="card-title">Севастопольская улица / улица Котовского</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 798 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 2343м (Кровельный Центр)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Севастопольская улица, 6/1</strong><br>16 эт.</div><div class="address-card"><strong>Севастопольская улица, 2/1</strong><br>12 эт.</div><div class="address-card"><strong>Севастопольская улица, 2/2</strong><br>12 эт.</div><div class="address-card"><strong>Севастопольская улица, 6</strong><br>12 эт.</div><div class="address-card"><strong>Севастопольская улица, 2 к3</strong><br>12 эт.</div><div class="address-card"><strong>Севастопольская улица, 5</strong><br>12 эт.</div><div class="address-card"><strong>Севастопольская улица, 2</strong><br>11 эт.</div><div class="address-card"><strong>улица Котовского, 48</strong><br>10 эт.</div><div class="address-card"><strong>Севастопольская улица, 4</strong><br>9 эт.</div><div class="address-card"><strong>Северная улица, 267/1</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2343м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #42 (Идеально)</span>
+  <h2 class="card-title">Минская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 585 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 1298м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Минская улица, 122/12</strong><br>16 эт.</div><div class="address-card"><strong>Минская улица, 122/15</strong><br>16 эт.</div><div class="address-card"><strong>Минская улица, 122/14</strong><br>16 эт.</div><div class="address-card"><strong>Минская улица, 122/13</strong><br>16 эт.</div><div class="address-card"><strong>Минская улица, 122/3</strong><br>15 эт.</div><div class="address-card"><strong>Минская улица, 122/9</strong><br>15 эт.</div><div class="address-card"><strong>Минская улица, 122/4</strong><br>15 эт.</div><div class="address-card"><strong>Минская улица, 122/7</strong><br>15 эт.</div><div class="address-card"><strong>Минская улица, 122/8</strong><br>15 эт.</div><div class="address-card"><strong>Минская улица, 122/5</strong><br>15 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1298м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #43 (Идеально)</span>
+  <h2 class="card-title">улица Академика Лукьяненко</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 023 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 2303м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Академика Лукьяненко, 32</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 30</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 26/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 34</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 36</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 24</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 18</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 8</strong><br>14 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 103</strong><br>12 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 101</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2303м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #44 (Идеально)</span>
+  <h2 class="card-title">улица Симиренко / Круговая улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 618 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat">🥕 До рынка: 1892м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Круговая улица, 4В к7</strong><br>17 эт.</div><div class="address-card"><strong>Круговая улица, 4В к6</strong><br>17 эт.</div><div class="address-card"><strong>Круговая улица, 4В к5</strong><br>17 эт.</div><div class="address-card"><strong>Круговая улица, 4/1 к4</strong><br>16 эт.</div><div class="address-card"><strong>улица Симиренко, 37 к1</strong><br>14 эт.</div><div class="address-card"><strong>улица Симиренко, 37 к2</strong><br>14 эт.</div><div class="address-card"><strong>улица Симиренко, 45</strong><br>13 эт.</div><div class="address-card"><strong>улица Симиренко, 37 к3</strong><br>11 эт.</div><div class="address-card"><strong>улица Симиренко, 43</strong><br>11 эт.</div><div class="address-card"><strong>Круговая улица, 4/1 к2</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1892м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #45 (Идеально)</span>
+  <h2 class="card-title">улица Академика Лукьяненко / улица Красных Партизан</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 135 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 2683м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Академика Лукьяненко, 16/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 16</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 12</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 12/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 14</strong><br>16 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 10</strong><br>16 эт.</div><div class="address-card"><strong>улица Красных Партизан, 4/4</strong><br>14 эт.</div><div class="address-card"><strong>улица Красных Партизан, 4/3</strong><br>12 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 95/2</strong><br>9 эт.</div><div class="address-card"><strong>улица Академика Лукьяненко, 95/1</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2683м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #46 (Идеально)</span>
+  <h2 class="card-title">Черкасская улица / улица 1 Мая</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 888 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 1010м (fruit & vege market)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Восточно-Кругликовская улица, 69</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 53</strong><br>12 эт.</div><div class="address-card"><strong>Черкасская улица, 26</strong><br>12 эт.</div><div class="address-card"><strong>Черкасская улица, 49</strong><br>10 эт.</div><div class="address-card"><strong>Черкасская улица, 47</strong><br>10 эт.</div><div class="address-card"><strong>Черкасская улица, 45</strong><br>10 эт.</div><div class="address-card"><strong>улица 1 Мая, 234</strong><br>10 эт.</div><div class="address-card"><strong>Черкасская улица, 43</strong><br>10 эт.</div><div class="address-card"><strong>Черкасская улица, 55</strong><br>10 эт.</div><div class="address-card"><strong>Черкасская улица, 28</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1010м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #47 (Идеально)</span>
+  <h2 class="card-title">9-я Тихая улица / Высотная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 865 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 4359м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>9-я Тихая улица, 5</strong><br>16 эт.</div><div class="address-card"><strong>Высотная улица, 7</strong><br>16 эт.</div><div class="address-card"><strong>9-я Тихая улица, 21/1</strong><br>14 эт.</div><div class="address-card"><strong>9-я Тихая улица, 25</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 9</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 19</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 7</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 15</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 17</strong><br>12 эт.</div><div class="address-card"><strong>9-я Тихая улица, 11</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4359м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #48 (Идеально)</span>
+  <h2 class="card-title">Черкасская улица / улица Героев-Разведчиков</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 173 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 10</div>
+    <div class="stat">🥕 До рынка: 1484м (Крытый рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Черкасская улица, 58/2</strong><br>18 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 40</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 58</strong><br>16 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 42</strong><br>16 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 34</strong><br>16 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 36</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 129</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 60</strong><br>16 эт.</div><div class="address-card"><strong>улица Героев-Разведчиков, 32</strong><br>16 эт.</div><div class="address-card"><strong>Черкасская улица, 62/1</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (1484м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #49 (Идеально)</span>
+  <h2 class="card-title">Тепличная улица / Ленинский переулок</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 883 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 2</div>
+    <div class="stat">🥕 До рынка: 3065м (Gастромикс)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Тепличная улица, 62/1 к1</strong><br>19 эт.</div><div class="address-card"><strong>Тепличная улица, 62/1 к2</strong><br>19 эт.</div><div class="address-card"><strong>Тепличная улица, 62/1 к4</strong><br>19 эт.</div><div class="address-card"><strong>Тепличная улица, 62/1 к3</strong><br>19 эт.</div><div class="address-card"><strong>Тепличная улица, 62/1 к5</strong><br>19 эт.</div><div class="address-card"><strong>Ленинский переулок, 20/1 к9</strong><br>16 эт.</div><div class="address-card"><strong>Ленинский переулок, 20/1 к10</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (3065м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #50 (Идеально)</span>
+  <h2 class="card-title">улица имени 75-летия Победы / улица им. генерал-лейтенанта Александра Сапрунова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 680 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 4025м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 37</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26/1 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26/1</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26/1 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26 к2</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица имени 75-летия Победы, 26</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 37 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 42</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 25</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4025м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #51 (Идеально)</span>
+  <h2 class="card-title">Скандинавская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 800 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat">🥕 До рынка: 6070м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Скандинавская улица, 1</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к13</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к12</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к11</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к10</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к9</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к8</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1к7</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к1</strong><br>9 эт.</div><div class="address-card"><strong>Скандинавская улица, 1 к2</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (6070м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #52 (Идеально)</span>
+  <h2 class="card-title">улица Красных Партизан</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 675 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 10</div>
+    <div class="stat">🥕 До рынка: 4915м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Красных Партизан, 1/4 к1</strong><br>13 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/3 к9</strong><br>12 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/3 к10</strong><br>12 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/3 к11</strong><br>12 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/4 к7</strong><br>12 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/4 к10</strong><br>12 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/3 к7</strong><br>10 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/3 к8</strong><br>10 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/4 к3</strong><br>10 эт.</div><div class="address-card"><strong>улица Красных Партизан, 1/4 к5</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (4915м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #53 (Идеально)</span>
+  <h2 class="card-title">улица Николая Воробьёва / улица Якова Кобзаря</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 550 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 10</div>
+    <div class="stat">🥕 До рынка: 2935м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Якова Кобзаря, 2</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 13</strong><br>16 эт.</div><div class="address-card"><strong>улица Николая Воробьёва, 9</strong><br>16 эт.</div><div class="address-card"><strong>улица Николая Воробьёва, 11</strong><br>16 эт.</div><div class="address-card"><strong>улица Якова Кобзаря, 3</strong><br>16 эт.</div><div class="address-card"><strong>улица Якова Кобзаря, 1</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 9</strong><br>16 эт.</div><div class="address-card"><strong>улица им. генерал-лейтенанта Александра Сапрунова, 9 к1</strong><br>16 эт.</div><div class="address-card"><strong>улица Николая Воробьёва, 17</strong><br>16 эт.</div><div class="address-card"><strong>улица Николая Воробьёва, 15</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2935м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card">
+  <span class="zone-badge">Зона #54 (Идеально)</span>
+  <h2 class="card-title">Воронежская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 950 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 0</div>
+    <div class="stat">🥕 До рынка: 2069м (Anime Banzai)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Воронежская улица, 47Д</strong><br>24 эт.</div><div class="address-card"><strong>Воронежская улица, 47/35</strong><br>24 эт.</div><div class="address-card"><strong>Воронежская улица, 47/10</strong><br>24 эт.</div><div class="address-card"><strong>Воронежская улица, 47/14</strong><br>24 эт.</div><div class="address-card"><strong>Воронежская улица, 47Б</strong><br>24 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row ok">Рынок дальше 1 км (2069м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #55 (Риск рынка)</span>
+  <h2 class="card-title">улица Героя Сарабеева / улица 40 лет Победы</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~18 983 чел.</div>
+    <div class="stat">🏗️ Высоток: 12 | Панелек: 11</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 581м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Героя Сарабеева, 9</strong><br>25 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 133</strong><br>22 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 127</strong><br>21 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 129</strong><br>21 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 131</strong><br>21 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 3</strong><br>18 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 3/1</strong><br>18 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 5 к1</strong><br>18 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 5 к2</strong><br>18 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 5 к3</strong><br>18 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (581м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #56 (Риск рынка)</span>
+  <h2 class="card-title">проспект Писателя Знаменского / улица Снесарева</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~16 325 чел.</div>
+    <div class="stat">🏗️ Высоток: 11 | Панелек: 11</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 515м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Снесарева, 10/1</strong><br>25 эт.</div><div class="address-card"><strong>улица Снесарева, 10 к1</strong><br>24 эт.</div><div class="address-card"><strong>улица Снесарева, 10</strong><br>24 эт.</div><div class="address-card"><strong>проспект Писателя Знаменского, 9 к4</strong><br>24 эт.</div><div class="address-card"><strong>улица Снесарева, 10 к3</strong><br>24 эт.</div><div class="address-card"><strong>улица Снесарева, 10 к2</strong><br>24 эт.</div><div class="address-card"><strong>улица Невкипелого, 18 к2</strong><br>23 эт.</div><div class="address-card"><strong>проспект Писателя Знаменского, 9 к2</strong><br>22 эт.</div><div class="address-card"><strong>проспект Писателя Знаменского, 32</strong><br>20 эт.</div><div class="address-card"><strong>проспект Писателя Знаменского, 9 к3</strong><br>19 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (515м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #57 (Риск рынка)</span>
+  <h2 class="card-title">улица Автолюбителей / Кружевная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~10 990 чел.</div>
+    <div class="stat">🏗️ Высоток: 14 | Панелек: 5</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 986м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Автолюбителей, 1/Д к3</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1/Д к2</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1/Д к1</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1/Д к4</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1/6 лит1</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1Г</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1Г к1</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1Д</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1Г к3</strong><br>24 эт.</div><div class="address-card"><strong>улица Автолюбителей, 1Г к2</strong><br>24 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (986м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #58 (Риск рынка)</span>
+  <h2 class="card-title">улица 40 лет Победы / Российская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~11 115 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 24</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 268м (Крытый рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Достоевского, 84/1</strong><br>24 эт.</div><div class="address-card"><strong>Российская улица, 74/3</strong><br>24 эт.</div><div class="address-card"><strong>Российская улица, 74</strong><br>18 эт.</div><div class="address-card"><strong>Российская улица, 72/4</strong><br>17 эт.</div><div class="address-card"><strong>Российская улица, 72/1 к1</strong><br>17 эт.</div><div class="address-card"><strong>Российская улица, 72/5</strong><br>17 эт.</div><div class="address-card"><strong>Российская улица, 72/6</strong><br>17 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 146/9</strong><br>12 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 146/8</strong><br>12 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 146/7</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (268м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #59 (Риск рынка)</span>
+  <h2 class="card-title">Восточно-Кругликовская улица / улица Героев-Разведчиков</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~21 828 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 23</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 348м (Ярмарка)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Восточно-Кругликовская улица, 30/1</strong><br>18 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 30/2</strong><br>18 эт.</div><div class="address-card"><strong>улица Героя Сарабеева, 3/1</strong><br>18 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 34</strong><br>17 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 32</strong><br>17 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 18/1</strong><br>17 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 20</strong><br>17 эт.</div><div class="address-card"><strong>улица Жлобы, 139</strong><br>17 эт.</div><div class="address-card"><strong>улица Жлобы, 141</strong><br>17 эт.</div><div class="address-card"><strong>улица Жлобы, 145</strong><br>17 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (348м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #60 (Риск рынка)</span>
+  <h2 class="card-title">проспект Чекистов / Рождественская Набережная</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~13 150 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 26</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 672м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>проспект Чекистов, 26/5</strong><br>17 эт.</div><div class="address-card"><strong>Рождественская Набережная, 37</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 26</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 26/3</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 40</strong><br>14 эт.</div><div class="address-card"><strong>Рождественская Набережная, 31</strong><br>14 эт.</div><div class="address-card"><strong>Рождественская Набережная, 41</strong><br>14 эт.</div><div class="address-card"><strong>проспект Чекистов, 38</strong><br>14 эт.</div><div class="address-card"><strong>Рождественская Набережная, 39</strong><br>12 эт.</div><div class="address-card"><strong>Рождественская Набережная, 43</strong><br>12 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (672м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #61 (Риск рынка)</span>
+  <h2 class="card-title">Стахановская улица / улица Дзержинского</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 298 чел.</div>
+    <div class="stat">🏗️ Высоток: 11 | Панелек: 3</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 254м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Стахановская улица, 1/5 к4</strong><br>20 эт.</div><div class="address-card"><strong>улица Тургенева, 235</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/5</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/5 к1</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/5 к2</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/5 к3</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/3</strong><br>20 эт.</div><div class="address-card"><strong>Стахановская улица, 1/5 к5</strong><br>20 эт.</div><div class="address-card"><strong>улица Тургенева, 237</strong><br>20 эт.</div><div class="address-card"><strong>улица Тургенева, 239</strong><br>20 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (254м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #62 (Риск рынка)</span>
+  <h2 class="card-title">улица Тюляева / Сормовская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 848 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 22</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 227м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Тюляева, 4/1</strong><br>18 эт.</div><div class="address-card"><strong>улица Тюляева, 9</strong><br>14 эт.</div><div class="address-card"><strong>Сормовская улица, 120</strong><br>14 эт.</div><div class="address-card"><strong>улица Тюляева, 15</strong><br>14 эт.</div><div class="address-card"><strong>улица Тюляева, 21</strong><br>14 эт.</div><div class="address-card"><strong>Уральская улица, 154/3</strong><br>14 эт.</div><div class="address-card"><strong>Уральская улица, 158/1</strong><br>14 эт.</div><div class="address-card"><strong>Уральская улица, 158/2</strong><br>14 эт.</div><div class="address-card"><strong>Уральская улица, 158/3</strong><br>14 эт.</div><div class="address-card"><strong>улица Тюляева, 8</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (227м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #63 (Риск рынка)</span>
+  <h2 class="card-title">улица Трудовой Славы / улица Игнатова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~9 493 чел.</div>
+    <div class="stat">🏗️ Высоток: 3 | Панелек: 17</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 125м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Автолюбителей, 52/5</strong><br>23 эт.</div><div class="address-card"><strong>улица Автолюбителей, 52/4</strong><br>19 эт.</div><div class="address-card"><strong>улица Автолюбителей, 52/3</strong><br>19 эт.</div><div class="address-card"><strong>Парусная улица, 20/1</strong><br>16 эт.</div><div class="address-card"><strong>Парусная улица, 20</strong><br>16 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 3/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Автолюбителей, 28</strong><br>16 эт.</div><div class="address-card"><strong>Парусная улица, 10 к3</strong><br>16 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 7</strong><br>14 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 5</strong><br>14 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (125м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #64 (Риск рынка)</span>
+  <h2 class="card-title">Симферопольская улица / Приозёрная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 483 чел.</div>
+    <div class="stat">🏗️ Высоток: 4 | Панелек: 13</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 539м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Горького, 34 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Горького, 34 к2</strong><br>18 эт.</div><div class="address-card"><strong>улица Горького, 32</strong><br>18 эт.</div><div class="address-card"><strong>улица Горького, 30</strong><br>18 эт.</div><div class="address-card"><strong>Симферопольская улица, 2</strong><br>12 эт.</div><div class="address-card"><strong>Приозёрная улица, 17</strong><br>12 эт.</div><div class="address-card"><strong>Приозёрная улица, 9</strong><br>12 эт.</div><div class="address-card"><strong>Приозёрная улица, 19</strong><br>12 эт.</div><div class="address-card"><strong>Приозёрная улица, 15</strong><br>12 эт.</div><div class="address-card"><strong>Симферопольская улица, 3</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (539м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #65 (Риск рынка)</span>
+  <h2 class="card-title">улица Лавочкина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 708 чел.</div>
+    <div class="stat">🏗️ Высоток: 10 | Панелек: 1</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 367м (Сельскохозяйственный рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Лавочкина, 21</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 19</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 17</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 15</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 25</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 31</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 29</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 39</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 27</strong><br>18 эт.</div><div class="address-card"><strong>улица Лавочкина, 23</strong><br>18 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (367м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #66 (Риск рынка)</span>
+  <h2 class="card-title">бульвар Клары Лучко / улица 70 лет Октября</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 935 чел.</div>
+    <div class="stat">🏗️ Высоток: 6 | Панелек: 8</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 644м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Генерала Шифрина, 1</strong><br>24 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 4</strong><br>23 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 14/3</strong><br>22 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 16</strong><br>22 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 12</strong><br>21 эт.</div><div class="address-card"><strong>улица Генерала Шифрина, 1/1</strong><br>21 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 10</strong><br>16 эт.</div><div class="address-card"><strong>бульвар Клары Лучко, 8</strong><br>16 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 15</strong><br>15 эт.</div><div class="address-card"><strong>улица 70 лет Октября, 17</strong><br>15 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (644м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #67 (Риск рынка)</span>
+  <h2 class="card-title">Зиповская улица / улица Карякина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~13 395 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 20</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 51м (fruit & vege market)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Карякина, 18</strong><br>16 эт.</div><div class="address-card"><strong>Зиповская улица, 39</strong><br>16 эт.</div><div class="address-card"><strong>Зиповская улица, 37</strong><br>16 эт.</div><div class="address-card"><strong>Зиповская улица, 41</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 1</strong><br>16 эт.</div><div class="address-card"><strong>улица Карякина, 22</strong><br>16 эт.</div><div class="address-card"><strong>улица Карякина, 25</strong><br>16 эт.</div><div class="address-card"><strong>Зиповская улица, 45</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 5</strong><br>16 эт.</div><div class="address-card"><strong>улица Артюшкова, 5</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (51м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #68 (Риск рынка)</span>
+  <h2 class="card-title">улица Котлярова / улица Байбакова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~12 338 чел.</div>
+    <div class="stat">🏗️ Высоток: 2 | Панелек: 15</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 986м (fruit & vege market)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Солнечная улица, 18/5</strong><br>24 эт.</div><div class="address-card"><strong>улица Байбакова, 21</strong><br>18 эт.</div><div class="address-card"><strong>улица Байбакова, 6</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 21</strong><br>16 эт.</div><div class="address-card"><strong>улица Байбакова, 14</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 19</strong><br>16 эт.</div><div class="address-card"><strong>улица Байбакова, 12</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 13</strong><br>16 эт.</div><div class="address-card"><strong>улица Байбакова, 4</strong><br>16 эт.</div><div class="address-card"><strong>улица Котлярова, 17</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (986м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #69 (Риск рынка)</span>
+  <h2 class="card-title">улица Гидростроителей / улица Благоева</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 903 чел.</div>
+    <div class="stat">🏗️ Высоток: 9 | Панелек: 1</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 698м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Благоева, 31 к1</strong><br>23 эт.</div><div class="address-card"><strong>улица Гидростроителей, 62 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Гидростроителей, 62 к2</strong><br>19 эт.</div><div class="address-card"><strong>улица Гидростроителей, 62 к3</strong><br>19 эт.</div><div class="address-card"><strong>улица Гидростроителей, 63</strong><br>18 эт.</div><div class="address-card"><strong>улица Гидростроителей, 67</strong><br>18 эт.</div><div class="address-card"><strong>улица Гидростроителей, 65</strong><br>18 эт.</div><div class="address-card"><strong>улица Гидростроителей, 59/2</strong><br>18 эт.</div><div class="address-card"><strong>улица Гидростроителей, 59/2 к1</strong><br>18 эт.</div><div class="address-card"><strong>улица Гидростроителей, 61</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (698м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #70 (Риск рынка)</span>
+  <h2 class="card-title">улица Благоева / улица Гидростроителей</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 973 чел.</div>
+    <div class="stat">🏗️ Высоток: 2 | Панелек: 14</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 101м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Благоева, 31 к2</strong><br>23 эт.</div><div class="address-card"><strong>улица Благоева, 31 к1</strong><br>23 эт.</div><div class="address-card"><strong>улица Снесарева, 2</strong><br>16 эт.</div><div class="address-card"><strong>улица Снесарева, 4</strong><br>16 эт.</div><div class="address-card"><strong>улица Невкипелого, 16</strong><br>16 эт.</div><div class="address-card"><strong>улица Гидростроителей, 57</strong><br>16 эт.</div><div class="address-card"><strong>улица Гидростроителей, 40</strong><br>14 эт.</div><div class="address-card"><strong>улица Невкипелого, 21</strong><br>12 эт.</div><div class="address-card"><strong>улица Гидростроителей, 28</strong><br>10 эт.</div><div class="address-card"><strong>улица Благоева, 48</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (101м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #71 (Риск рынка)</span>
+  <h2 class="card-title">проезд Репина / улица Репина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~11 603 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 15</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 539м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>проезд Репина, 5</strong><br>18 эт.</div><div class="address-card"><strong>проезд Репина, 3</strong><br>17 эт.</div><div class="address-card"><strong>проезд Репина, 22</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 20</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 28</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 40</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 32</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 38</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 42</strong><br>16 эт.</div><div class="address-card"><strong>проезд Репина, 34</strong><br>16 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (539м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #72 (Риск рынка)</span>
+  <h2 class="card-title">Сормовская улица / Уральская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~8 058 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 16</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 862м (Сельскохозяйственный рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Сормовская улица, 218</strong><br>17 эт.</div><div class="address-card"><strong>Сормовская улица, 214</strong><br>17 эт.</div><div class="address-card"><strong>Сормовская улица, 212</strong><br>17 эт.</div><div class="address-card"><strong>Сормовская улица, 216</strong><br>17 эт.</div><div class="address-card"><strong>Сормовская улица, 204/7</strong><br>16 эт.</div><div class="address-card"><strong>Сормовская улица, 208</strong><br>16 эт.</div><div class="address-card"><strong>Сормовская улица, 208 к1</strong><br>16 эт.</div><div class="address-card"><strong>Уральская улица, 196</strong><br>12 эт.</div><div class="address-card"><strong>Уральская улица, 198</strong><br>12 эт.</div><div class="address-card"><strong>Сормовская улица, 197</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (862м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #73 (Риск рынка)</span>
+  <h2 class="card-title">улица Трудовой Славы / улица Игнатова</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 738 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 14</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 483м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Трудовой Славы, 19/2</strong><br>16 эт.</div><div class="address-card"><strong>улица Благоева, 24/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 25</strong><br>10 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 19</strong><br>9 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 13</strong><br>9 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 15</strong><br>9 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 19/1</strong><br>9 эт.</div><div class="address-card"><strong>улица Игнатова, 55</strong><br>9 эт.</div><div class="address-card"><strong>улица Игнатова, 51</strong><br>9 эт.</div><div class="address-card"><strong>улица Трудовой Славы, 44</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (483м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #74 (Риск рынка)</span>
+  <h2 class="card-title">Московская улица / улица Карякина</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 708 чел.</div>
+    <div class="stat">🏗️ Высоток: 2 | Панелек: 10</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 549м (Кубанский курень)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Карякина, 5 к2</strong><br>22 эт.</div><div class="address-card"><strong>улица Карякина, 5 к3</strong><br>22 эт.</div><div class="address-card"><strong>Московская улица, 94</strong><br>16 эт.</div><div class="address-card"><strong>Московская улица, 90</strong><br>9 эт.</div><div class="address-card"><strong>Московская улица, 84</strong><br>9 эт.</div><div class="address-card"><strong>Московская улица, 80</strong><br>9 эт.</div><div class="address-card"><strong>Московская улица, 66</strong><br>9 эт.</div><div class="address-card"><strong>улица Карякина, 1</strong><br>9 эт.</div><div class="address-card"><strong>Московская улица, 72</strong><br>9 эт.</div><div class="address-card"><strong>Московская улица, 68</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (549м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #75 (Риск рынка)</span>
+  <h2 class="card-title">проспект Чекистов / улица Думенко</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 320 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 14</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 195м (Рынок "Октябрь")</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Думенко, 21/1</strong><br>17 эт.</div><div class="address-card"><strong>Киевская улица, 3</strong><br>16 эт.</div><div class="address-card"><strong>Киевская улица, 1</strong><br>16 эт.</div><div class="address-card"><strong>Харьковская улица, 83/6</strong><br>16 эт.</div><div class="address-card"><strong>Харьковская улица, 77/1</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 39</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 37</strong><br>16 эт.</div><div class="address-card"><strong>проспект Чекистов, 33/1</strong><br>14 эт.</div><div class="address-card"><strong>проспект Чекистов, 33/2</strong><br>14 эт.</div><div class="address-card"><strong>улица Думенко, 21</strong><br>14 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (195м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #76 (Риск рынка)</span>
+  <h2 class="card-title">улица Мачуги</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~7 708 чел.</div>
+    <div class="stat">🏗️ Высоток: 7 | Панелек: 0</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 967м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Мачуги, 166</strong><br>25 эт.</div><div class="address-card"><strong>улица Мачуги, 166 к1</strong><br>25 эт.</div><div class="address-card"><strong>улица Мачуги, 166к2</strong><br>25 эт.</div><div class="address-card"><strong>улица Мачуги, 166 к3</strong><br>24 эт.</div><div class="address-card"><strong>улица Мачуги, 166А</strong><br>23 эт.</div><div class="address-card"><strong>улица Мачуги, 166А к1</strong><br>23 эт.</div><div class="address-card"><strong>улица Мачуги, 166А к2</strong><br>23 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (967м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #77 (Риск рынка)</span>
+  <h2 class="card-title">улица Фадеева / улица 1 Мая</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 128 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 993м (Сельскохозяйственный рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Фадеева, 429</strong><br>16 эт.</div><div class="address-card"><strong>улица Фадеева, 429/1</strong><br>16 эт.</div><div class="address-card"><strong>улица Фадеева, 429/3</strong><br>16 эт.</div><div class="address-card"><strong>улица 1 Мая, 71/2</strong><br>12 эт.</div><div class="address-card"><strong>улица 1 Мая, 71/3</strong><br>12 эт.</div><div class="address-card"><strong>улица Фадеева, 425/2</strong><br>12 эт.</div><div class="address-card"><strong>улица Фадеева, 425</strong><br>12 эт.</div><div class="address-card"><strong>улица Фадеева, 423</strong><br>10 эт.</div><div class="address-card"><strong>улица Бершанской, 412</strong><br>10 эт.</div><div class="address-card"><strong>улица Фадеева, 427</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (993м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #78 (Риск рынка)</span>
+  <h2 class="card-title">улица 40 лет Победы / Зиповская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~6 593 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 510м (Кубанский курень)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица 40 лет Победы, 33/9</strong><br>16 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/8</strong><br>16 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/7</strong><br>16 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/10</strong><br>16 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/11</strong><br>16 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/5</strong><br>14 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/4</strong><br>14 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/6</strong><br>14 эт.</div><div class="address-card"><strong>Зиповская улица, 26</strong><br>10 эт.</div><div class="address-card"><strong>улица 40 лет Победы, 33/1</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (510м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #79 (Риск рынка)</span>
+  <h2 class="card-title">Уральская улица / Симферопольская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 830 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 13</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 942м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Уральская улица, 119/2</strong><br>17 эт.</div><div class="address-card"><strong>Уральская улица, 111/1</strong><br>16 эт.</div><div class="address-card"><strong>Уральская улица, 115/1</strong><br>16 эт.</div><div class="address-card"><strong>Симферопольская улица, 58/3</strong><br>16 эт.</div><div class="address-card"><strong>Симферопольская улица, 58</strong><br>14 эт.</div><div class="address-card"><strong>Симферопольская улица, 56/1</strong><br>14 эт.</div><div class="address-card"><strong>Уральская улица, 119/1</strong><br>10 эт.</div><div class="address-card"><strong>Симферопольская улица, 56</strong><br>10 эт.</div><div class="address-card"><strong>Симферопольская улица, 54</strong><br>9 эт.</div><div class="address-card"><strong>Уральская улица, 111</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (942м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #80 (Риск рынка)</span>
+  <h2 class="card-title">улица Игнатова / улица Энергетиков</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~4 218 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 873м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Мачуги, 6</strong><br>16 эт.</div><div class="address-card"><strong>Краевая улица, 7</strong><br>16 эт.</div><div class="address-card"><strong>улица Игнатова, 2/1</strong><br>15 эт.</div><div class="address-card"><strong>улица Бершанской, 72/1</strong><br>14 эт.</div><div class="address-card"><strong>улица Кирова, 7</strong><br>14 эт.</div><div class="address-card"><strong>улица Игнатова, 2</strong><br>12 эт.</div><div class="address-card"><strong>улица Игнатова, 4/4</strong><br>12 эт.</div><div class="address-card"><strong>Выгонная улица, 20</strong><br>10 эт.</div><div class="address-card"><strong>улица Энергетиков, 10</strong><br>10 эт.</div><div class="address-card"><strong>улица Энергетиков, 4</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (873м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #81 (Риск рынка)</span>
+  <h2 class="card-title">Ставропольская улица / Кавказская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 755 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 768м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Ставропольская улица, 184</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 174</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 172</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 170</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 176</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 180</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 178</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 182</strong><br>9 эт.</div><div class="address-card"><strong>улица Маяковского, 121</strong><br>9 эт.</div><div class="address-card"><strong>Ставропольская улица, 168</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (768м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #82 (Риск рынка)</span>
+  <h2 class="card-title">улица Стасова / Бургасская улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 603 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 776м (Anime Banzai)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Бургасская улица, 50</strong><br>11 эт.</div><div class="address-card"><strong>улица Стасова, 134/1</strong><br>11 эт.</div><div class="address-card"><strong>улица Стасова, 98</strong><br>10 эт.</div><div class="address-card"><strong>Свободная улица, 67</strong><br>10 эт.</div><div class="address-card"><strong>Бургасская улица, 56</strong><br>10 эт.</div><div class="address-card"><strong>улица Стасова, 115</strong><br>9 эт.</div><div class="address-card"><strong>улица Стасова, 104</strong><br>9 эт.</div><div class="address-card"><strong>улица Стасова, 102</strong><br>9 эт.</div><div class="address-card"><strong>2-й проезд Айвазовского, 14</strong><br>9 эт.</div><div class="address-card"><strong>улица Стасова, 117</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (776м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #83 (Риск рынка)</span>
+  <h2 class="card-title">улица Тургенева / Гаражная улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 010 чел.</div>
+    <div class="stat">🏗️ Высоток: 1 | Панелек: 10</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 859м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Гаражная улица, 107</strong><br>20 эт.</div><div class="address-card"><strong>улица Тургенева, 199/1</strong><br>10 эт.</div><div class="address-card"><strong>улица Тургенева, 183</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 193</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 189</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 197</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 207</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 205</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 148/1</strong><br>9 эт.</div><div class="address-card"><strong>улица Тургенева, 191</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (859м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #84 (Риск рынка)</span>
+  <h2 class="card-title">Восточно-Кругликовская улица / улица Героя Аверкиева</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 593 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 12</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 683м (Крытый рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Восточно-Кругликовская улица, 46/6</strong><br>17 эт.</div><div class="address-card"><strong>улица 1 Мая, 188</strong><br>17 эт.</div><div class="address-card"><strong>улица Героя Аверкиева, 2</strong><br>16 эт.</div><div class="address-card"><strong>улица Героя Аверкиева, 4</strong><br>16 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 48/2</strong><br>16 эт.</div><div class="address-card"><strong>улица Героя Аверкиева, 6</strong><br>16 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 48</strong><br>16 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 48/1</strong><br>16 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 51</strong><br>10 эт.</div><div class="address-card"><strong>Восточно-Кругликовская улица, 53</strong><br>10 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (683м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #85 (Риск рынка)</span>
+  <h2 class="card-title">Береговая улица</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~5 905 чел.</div>
+    <div class="stat">🏗️ Высоток: 0 | Панелек: 11</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 707м (Кровельный Центр)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>Береговая улица, 2/8</strong><br>16 эт.</div><div class="address-card"><strong>Береговая улица, 3 к15</strong><br>16 эт.</div><div class="address-card"><strong>Береговая улица, 3 к18</strong><br>16 эт.</div><div class="address-card"><strong>Береговая улица, 3 к17</strong><br>16 эт.</div><div class="address-card"><strong>Береговая улица, 3 к16</strong><br>16 эт.</div><div class="address-card"><strong>Береговая улица, 3 к19</strong><br>12 эт.</div><div class="address-card"><strong>Береговая улица, 3 к14</strong><br>12 эт.</div><div class="address-card"><strong>Береговая улица, 1 к9</strong><br>12 эт.</div><div class="address-card"><strong>Береговая улица, 1 к10</strong><br>9 эт.</div><div class="address-card"><strong>Береговая улица, 3 к13</strong><br>9 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (707м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div><div class="card warning">
+  <span class="zone-badge warning">Зона #86 (Риск рынка)</span>
+  <h2 class="card-title">улица Невкипелого / улица Снесарева</h2>
+  <div class="stats-row">
+    <div class="stat">👥 ~3 825 чел.</div>
+    <div class="stat">🏗️ Высоток: 5 | Панелек: 0</div>
+    <div class="stat" style="background:#fee2e2; border-color:#fca5a5;">🥕 До рынка: 941м (Рынок)</div>
+  </div>
+  <div class="address-grid">
+<div class="address-card"><strong>улица Снесарева, 17/1 к2</strong><br>19 эт.</div><div class="address-card"><strong>улица Снесарева, 17/1 к1</strong><br>19 эт.</div><div class="address-card"><strong>улица Невкипелого, 24/2 к1</strong><br>18 эт.</div><div class="address-card"><strong>улица Невкипелого, 24/2 к2</strong><br>18 эт.</div><div class="address-card"><strong>улица Невкипелого, 24/2 к3</strong><br>18 эт.</div></div>
+  <div class="checklist-block">
+    <div class="check-row warn">Рынок дальше 1 км (941м)</div>
+    <div class="check-row ok">Население >= 3500 чел.</div>
+  </div>
+</div></div></body></html>

@@ -1,0 +1,125 @@
+---
+import { recipes, vegetables } from "@ovoshi/shared";
+import type { Recipe } from "@ovoshi/shared";
+
+type Props = {
+  recipe: Recipe;
+};
+
+const { recipe } = Astro.props;
+const vegMap = new Map(vegetables.map(v => [v.id, v]));
+---
+
+<div class="calc-section">
+  <h2>Калькулятор</h2>
+  <div class="calculator" data-calculator-recipe={recipe.id}>
+    <div class="calc-portions">
+      <label for="portions">Порций:</label>
+      <input type="range" id="portions" min="1" max="20" value={recipe.defaultPortions} data-slider />
+      <span class="calc-portions__value" data-display>{recipe.defaultPortions}</span>
+      <input type="number" min="1" max="99" value={recipe.defaultPortions} data-input class="calc-input" />
+    </div>
+
+    <div class="calc-list" data-list>
+      {recipe.ingredients.map((ing) => {
+        const veg = vegMap.get(ing.vegetableId);
+        const price = veg ? ((veg.price * ing.amount * recipe.defaultPortions) / 1000).toFixed(1) : "0";
+        const amount = ing.amount * recipe.defaultPortions;
+        const amountStr = amount >= 1000 ? `${(amount / 1000).toFixed(1)} кг` : `${Math.round(amount)} г`;
+        return (
+          <div class="calc-row" data-ingredient={ing.vegetableId} data-base={ing.amount}>
+            <span class="calc-row__name">
+              <span class="calc-row__color" style={`background:${veg?.color || "#ccc"}`}></span>
+              {veg?.name || ing.vegetableId}
+            </span>
+            <span class="calc-row__amount" data-amount>{amountStr}</span>
+            <span class="calc-row__price" data-price>{price} ₽</span>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="calc-total">
+      <span>На {recipe.defaultPortions} порции</span>
+      <span class="calc-total__value" data-total>
+        {(() => {
+          let total = 0;
+          for (const ing of recipe.ingredients) {
+            const veg = vegMap.get(ing.vegetableId);
+            if (veg) total += (veg.price * ing.amount * recipe.defaultPortions) / 1000;
+          }
+          return `${total.toFixed(1)} ₽`;
+        })()}
+      </span>
+    </div>
+    <div class="calc-total" style="border-top:none;padding-top:4px">
+      <span>За порцию</span>
+      <span class="calc-total__value" data-per>
+        {(() => {
+          let total = 0;
+          for (const ing of recipe.ingredients) {
+            const veg = vegMap.get(ing.vegetableId);
+            if (veg) total += (veg.price * ing.amount) / 1000;
+          }
+          return `${total.toFixed(1)} ₽`;
+        })()}
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const calculators = document.querySelectorAll("[data-calculator-recipe]");
+
+  calculators.forEach((calc) => {
+    const slider = calc.querySelector("[data-slider]");
+    const display = calc.querySelector("[data-display]");
+    const input = calc.querySelector("[data-input]");
+    const list = calc.querySelector("[data-list]");
+    const totalEl = calc.querySelector("[data-total]");
+    const perEl = calc.querySelector("[data-per]");
+    const vegPrices = {};
+
+    calc.querySelectorAll("[data-ingredient]").forEach((el) => {
+      const id = el.getAttribute("data-ingredient");
+      const priceEl = el.querySelector("[data-price]");
+      vegPrices[id] = parseFloat(priceEl.textContent) / (parseInt(slider.value) || 1);
+    });
+
+    const formatG = (g) => g >= 1000 ? `${(g / 1000).toFixed(2)} кг` : `${Math.round(g)} г`;
+
+    const render = () => {
+      const portions = parseInt(slider.value, 10) || 1;
+      display.textContent = portions;
+      input.value = portions;
+
+      let total = 0;
+
+      list.querySelectorAll("[data-ingredient]").forEach((el) => {
+        const id = el.getAttribute("data-ingredient");
+        const base = parseFloat(el.getAttribute("data-base"));
+        const amount = base * portions;
+        const price = vegPrices[id] ? vegPrices[id] * portions : 0;
+        total += price;
+
+        el.querySelector("[data-amount]").textContent = formatG(amount);
+        el.querySelector("[data-price]").textContent = `${price.toFixed(1)} ₽`;
+      });
+
+      const perPortion = Object.values(vegPrices).reduce((s, p) => s + p, 0);
+      totalEl.textContent = `${total.toFixed(1)} ₽`;
+      perEl.textContent = `${perPortion.toFixed(1)} ₽`;
+    };
+
+    slider.addEventListener("input", render);
+    input.addEventListener("input", () => {
+      let v = parseInt(input.value, 10);
+      if (isNaN(v) || v < 1) v = 1;
+      if (v > 99) v = 99;
+      slider.value = v;
+      render();
+    });
+
+    const totalText = totalEl.textContent;
+  });
+</script>
